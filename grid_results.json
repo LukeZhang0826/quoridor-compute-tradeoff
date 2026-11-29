@@ -1,0 +1,834 @@
+[
+ {
+  "positions": 0,
+  "sims": 1,
+  "score": 0.02,
+  "se": 0.014,
+  "wins": {
+   "a": 2,
+   "b": 98,
+   "draw": 0
+  },
+  "engine_calls_per_move": 0.7865072587532024,
+  "training_engine_calls": 0.0,
+  "training_flops": 0,
+  "flops_per_move": 0,
+  "seed": 0
+ },
+ {
+  "positions": 0,
+  "sims": 8,
+  "score": 0.12,
+  "se": 0.03249615361854384,
+  "wins": {
+   "a": 12,
+   "b": 88,
+   "draw": 0
+  },
+  "engine_calls_per_move": 615.0923728813559,
+  "training_engine_calls": 0.0,
+  "training_flops": 0,
+  "flops_per_move": 0,
+  "seed": 0
+ },
+ {
+  "positions": 0,
+  "sims": 64,
+  "score": 0.53,
+  "se": 0.04990991885387112,
+  "wins": {
+   "a": 53,
+   "b": 47,
+   "draw": 0
+  },
+  "engine_calls_per_move": 4562.251791197544,
+  "training_engine_calls": 0.0,
+  "training_flops": 0,
+  "flops_per_move": 0,
+  "seed": 0
+ },
+ {
+  "positions": 0,
+  "sims": 512,
+  "score": 0.86,
+  "se": 0.03469870314579494,
+  "wins": {
+   "a": 86,
+   "b": 14,
+   "draw": 0
+  },
+  "engine_calls_per_move": 34115.759398496244,
+  "training_engine_calls": 0.0,
+  "training_flops": 0,
+  "flops_per_move": 0,
+  "seed": 0
+ },
+ {
+  "positions": 500,
+  "sims": 1,
+  "score": 0.0,
+  "se": 0.0,
+  "wins": {
+   "a": 0,
+   "b": 100,
+   "draw": 0
+  },
+  "engine_calls_per_move": 46.74016563146998,
+  "training_engine_calls": 3682705.061082024,
+  "training_flops": 2338512000,
+  "flops_per_move": 35432.0,
+  "seed": 0
+ },
+ {
+  "positions": 500,
+  "sims": 1,
+  "seed": 1,
+  "score": 0.06,
+  "se": 0.023748684174075833,
+  "wins": {
+   "a": 6,
+   "b": 94,
+   "draw": 0
+  },
+  "engine_calls_per_move": 46.41098484848485,
+  "training_engine_calls": 3682705.061082024,
+  "training_flops": 2923140000,
+  "flops_per_move": 35432.0
+ },
+ {
+  "positions": 500,
+  "sims": 1,
+  "seed": 2,
+  "score": 0.0,
+  "se": 0.0,
+  "wins": {
+   "a": 0,
+   "b": 100,
+   "draw": 0
+  },
+  "engine_calls_per_move": 47.04200819672131,
+  "training_engine_calls": 3682705.061082024,
+  "training_flops": 2232216000,
+  "flops_per_move": 35432.0
+ },
+ {
+  "positions": 500,
+  "sims": 8,
+  "score": 0.13,
+  "se": 0.03363034344160047,
+  "wins": {
+   "a": 13,
+   "b": 87,
+   "draw": 0
+  },
+  "engine_calls_per_move": 744.0443864229765,
+  "training_engine_calls": 3682705.061082024,
+  "training_flops": 2338512000,
+  "flops_per_move": 278799.57528285467,
+  "seed": 0
+ },
+ {
+  "positions": 500,
+  "sims": 8,
+  "seed": 1,
+  "score": 0.23,
+  "se": 0.042083250825001625,
+  "wins": {
+   "a": 23,
+   "b": 77,
+   "draw": 0
+  },
+  "engine_calls_per_move": 788.3063533507398,
+  "training_engine_calls": 3682705.061082024,
+  "training_flops": 2923140000,
+  "flops_per_move": 275037.43080939946
+ },
+ {
+  "positions": 500,
+  "sims": 8,
+  "seed": 2,
+  "score": 0.23,
+  "se": 0.042083250825001625,
+  "wins": {
+   "a": 23,
+   "b": 77,
+   "draw": 0
+  },
+  "engine_calls_per_move": 786.2230483271375,
+  "training_engine_calls": 3682705.061082024,
+  "training_flops": 2232216000,
+  "flops_per_move": 276310.32713754644
+ },
+ {
+  "positions": 500,
+  "sims": 64,
+  "score": 0.41,
+  "se": 0.04918333050943175,
+  "wins": {
+   "a": 41,
+   "b": 59,
+   "draw": 0
+  },
+  "engine_calls_per_move": 5389.925102880658,
+  "training_engine_calls": 3682705.061082024,
+  "training_flops": 2338512000,
+  "flops_per_move": 2111543.065020576,
+  "seed": 0
+ },
+ {
+  "positions": 500,
+  "sims": 64,
+  "seed": 1,
+  "score": 0.45,
+  "se": 0.049749371855331,
+  "wins": {
+   "a": 45,
+   "b": 55,
+   "draw": 0
+  },
+  "engine_calls_per_move": 5409.630395683454,
+  "training_engine_calls": 3682705.061082024,
+  "training_flops": 2923140000,
+  "flops_per_move": 2068820.9496402878
+ },
+ {
+  "positions": 500,
+  "sims": 64,
+  "seed": 2,
+  "score": 0.46,
+  "se": 0.04983974317750845,
+  "wins": {
+   "a": 46,
+   "b": 54,
+   "draw": 0
+  },
+  "engine_calls_per_move": 5221.691318327974,
+  "training_engine_calls": 3682705.061082024,
+  "training_flops": 2232216000,
+  "flops_per_move": 2091570.3279742766
+ },
+ {
+  "positions": 500,
+  "sims": 512,
+  "score": 0.81,
+  "se": 0.03923009049186606,
+  "wins": {
+   "a": 81,
+   "b": 19,
+   "draw": 0
+  },
+  "engine_calls_per_move": 33782.830279652844,
+  "training_engine_calls": 3682705.061082024,
+  "training_flops": 2338512000,
+  "flops_per_move": 15337409.18032787,
+  "seed": 0
+ },
+ {
+  "positions": 500,
+  "sims": 512,
+  "seed": 1,
+  "score": 0.88,
+  "se": 0.03249615361854384,
+  "wins": {
+   "a": 88,
+   "b": 12,
+   "draw": 0
+  },
+  "engine_calls_per_move": 37130.47405452946,
+  "training_engine_calls": 3682705.061082024,
+  "training_flops": 2923140000,
+  "flops_per_move": 15037440.520668427
+ },
+ {
+  "positions": 500,
+  "sims": 512,
+  "seed": 2,
+  "score": 0.88,
+  "se": 0.03249615361854384,
+  "wins": {
+   "a": 88,
+   "b": 12,
+   "draw": 0
+  },
+  "engine_calls_per_move": 32138.821882951655,
+  "training_engine_calls": 3682705.061082024,
+  "training_flops": 2232216000,
+  "flops_per_move": 15017758.534351146
+ },
+ {
+  "positions": 1500,
+  "sims": 1,
+  "score": 0.25,
+  "se": 0.04330127018922193,
+  "wins": {
+   "a": 25,
+   "b": 75,
+   "draw": 0
+  },
+  "engine_calls_per_move": 40.42526518804243,
+  "training_engine_calls": 11048115.183246072,
+  "training_flops": 10829808000,
+  "flops_per_move": 36464.0,
+  "seed": 0
+ },
+ {
+  "positions": 1500,
+  "sims": 1,
+  "seed": 1,
+  "score": 0.38,
+  "se": 0.048538644398046386,
+  "wins": {
+   "a": 38,
+   "b": 62,
+   "draw": 0
+  },
+  "engine_calls_per_move": 41.04189636163175,
+  "training_engine_calls": 11048115.183246072,
+  "training_flops": 8368488000,
+  "flops_per_move": 36464.0
+ },
+ {
+  "positions": 1500,
+  "sims": 1,
+  "seed": 2,
+  "score": 0.18,
+  "se": 0.03841874542459709,
+  "wins": {
+   "a": 18,
+   "b": 82,
+   "draw": 0
+  },
+  "engine_calls_per_move": 43.0,
+  "training_engine_calls": 11048115.183246072,
+  "training_flops": 5743080000,
+  "flops_per_move": 36464.0
+ },
+ {
+  "positions": 1500,
+  "sims": 8,
+  "score": 0.36,
+  "se": 0.048,
+  "wins": {
+   "a": 36,
+   "b": 64,
+   "draw": 0
+  },
+  "engine_calls_per_move": 774.5518234165067,
+  "training_engine_calls": 11048115.183246072,
+  "training_flops": 10829808000,
+  "flops_per_move": 272710.12667946256,
+  "seed": 0
+ },
+ {
+  "positions": 1500,
+  "sims": 8,
+  "seed": 1,
+  "score": 0.42,
+  "se": 0.04935585071701227,
+  "wins": {
+   "a": 42,
+   "b": 58,
+   "draw": 0
+  },
+  "engine_calls_per_move": 762.4924774322968,
+  "training_engine_calls": 11048115.183246072,
+  "training_flops": 8368488000,
+  "flops_per_move": 271267.2898696088
+ },
+ {
+  "positions": 1500,
+  "sims": 8,
+  "seed": 2,
+  "score": 0.45,
+  "se": 0.049749371855331,
+  "wins": {
+   "a": 45,
+   "b": 55,
+   "draw": 0
+  },
+  "engine_calls_per_move": 774.1676190476192,
+  "training_engine_calls": 11048115.183246072,
+  "training_flops": 5743080000,
+  "flops_per_move": 274487.100952381
+ },
+ {
+  "positions": 1500,
+  "sims": 64,
+  "score": 0.55,
+  "se": 0.049749371855330994,
+  "wins": {
+   "a": 55,
+   "b": 45,
+   "draw": 0
+  },
+  "engine_calls_per_move": 5454.541808873721,
+  "training_engine_calls": 11048115.183246072,
+  "training_flops": 10829808000,
+  "flops_per_move": 1970891.6450511946,
+  "seed": 0
+ },
+ {
+  "positions": 1500,
+  "sims": 64,
+  "seed": 1,
+  "score": 0.65,
+  "se": 0.047696960070847276,
+  "wins": {
+   "a": 65,
+   "b": 35,
+   "draw": 0
+  },
+  "engine_calls_per_move": 5108.917421953676,
+  "training_engine_calls": 11048115.183246072,
+  "training_flops": 8368488000,
+  "flops_per_move": 1899065.6837865056
+ },
+ {
+  "positions": 1500,
+  "sims": 64,
+  "seed": 2,
+  "score": 0.6,
+  "se": 0.04898979485566356,
+  "wins": {
+   "a": 60,
+   "b": 40,
+   "draw": 0
+  },
+  "engine_calls_per_move": 5608.060869565217,
+  "training_engine_calls": 11048115.183246072,
+  "training_flops": 5743080000,
+  "flops_per_move": 2033775.1961352658
+ },
+ {
+  "positions": 1500,
+  "sims": 512,
+  "score": 0.89,
+  "se": 0.031288975694324025,
+  "wins": {
+   "a": 89,
+   "b": 11,
+   "draw": 0
+  },
+  "engine_calls_per_move": 33006.42224880383,
+  "training_engine_calls": 11048115.183246072,
+  "training_flops": 10829808000,
+  "flops_per_move": 12133483.234449761,
+  "seed": 0
+ },
+ {
+  "positions": 1500,
+  "sims": 512,
+  "seed": 1,
+  "score": 0.91,
+  "se": 0.028618176042508364,
+  "wins": {
+   "a": 91,
+   "b": 9,
+   "draw": 0
+  },
+  "engine_calls_per_move": 33168.42078580482,
+  "training_engine_calls": 11048115.183246072,
+  "training_flops": 8368488000,
+  "flops_per_move": 12225237.67807351
+ },
+ {
+  "positions": 1500,
+  "sims": 512,
+  "seed": 2,
+  "score": 0.95,
+  "se": 0.021794494717703377,
+  "wins": {
+   "a": 95,
+   "b": 5,
+   "draw": 0
+  },
+  "engine_calls_per_move": 35003.98633540372,
+  "training_engine_calls": 11048115.183246072,
+  "training_flops": 5743080000,
+  "flops_per_move": 13470934.022360248
+ },
+ {
+  "positions": 4500,
+  "sims": 1,
+  "score": 0.44,
+  "se": 0.04963869458396343,
+  "wins": {
+   "a": 44,
+   "b": 56,
+   "draw": 0
+  },
+  "engine_calls_per_move": 39.25157894736842,
+  "training_engine_calls": 33144345.549738217,
+  "training_flops": 16855398000,
+  "flops_per_move": 36722.0,
+  "seed": 0
+ },
+ {
+  "positions": 4500,
+  "sims": 1,
+  "seed": 1,
+  "score": 0.41,
+  "se": 0.04918333050943175,
+  "wins": {
+   "a": 41,
+   "b": 59,
+   "draw": 0
+  },
+  "engine_calls_per_move": 39.477924944812365,
+  "training_engine_calls": 33144345.549738217,
+  "training_flops": 18342639000,
+  "flops_per_move": 36722.0
+ },
+ {
+  "positions": 4500,
+  "sims": 1,
+  "seed": 2,
+  "score": 0.47,
+  "se": 0.04990991885387112,
+  "wins": {
+   "a": 47,
+   "b": 53,
+   "draw": 0
+  },
+  "engine_calls_per_move": 37.85926660059465,
+  "training_engine_calls": 33144345.549738217,
+  "training_flops": 26770338000,
+  "flops_per_move": 36722.0
+ },
+ {
+  "positions": 4500,
+  "sims": 8,
+  "score": 0.42,
+  "se": 0.04935585071701227,
+  "wins": {
+   "a": 42,
+   "b": 58,
+   "draw": 0
+  },
+  "engine_calls_per_move": 749.9369918699186,
+  "training_engine_calls": 33144345.549738217,
+  "training_flops": 16855398000,
+  "flops_per_move": 272541.42886178865,
+  "seed": 0
+ },
+ {
+  "positions": 4500,
+  "sims": 8,
+  "seed": 1,
+  "score": 0.51,
+  "se": 0.04998999899979995,
+  "wins": {
+   "a": 51,
+   "b": 49,
+   "draw": 0
+  },
+  "engine_calls_per_move": 779.0212765957447,
+  "training_engine_calls": 33144345.549738217,
+  "training_flops": 18342639000,
+  "flops_per_move": 267128.9048152295
+ },
+ {
+  "positions": 4500,
+  "sims": 8,
+  "seed": 2,
+  "score": 0.46,
+  "se": 0.04983974317750845,
+  "wins": {
+   "a": 46,
+   "b": 54,
+   "draw": 0
+  },
+  "engine_calls_per_move": 739.1921024546425,
+  "training_engine_calls": 33144345.549738217,
+  "training_flops": 26770338000,
+  "flops_per_move": 269830.27748132334
+ },
+ {
+  "positions": 4500,
+  "sims": 64,
+  "score": 0.74,
+  "se": 0.04386342439892262,
+  "wins": {
+   "a": 74,
+   "b": 26,
+   "draw": 0
+  },
+  "engine_calls_per_move": 4840.977894736842,
+  "training_engine_calls": 33144345.549738217,
+  "training_flops": 16855398000,
+  "flops_per_move": 1895898.8778947368,
+  "seed": 0
+ },
+ {
+  "positions": 4500,
+  "sims": 64,
+  "seed": 1,
+  "score": 0.65,
+  "se": 0.047696960070847276,
+  "wins": {
+   "a": 65,
+   "b": 35,
+   "draw": 0
+  },
+  "engine_calls_per_move": 5531.664342629482,
+  "training_engine_calls": 33144345.549738217,
+  "training_flops": 18342639000,
+  "flops_per_move": 1912140.874501992
+ },
+ {
+  "positions": 4500,
+  "sims": 64,
+  "seed": 2,
+  "score": 0.65,
+  "se": 0.047696960070847276,
+  "wins": {
+   "a": 65,
+   "b": 35,
+   "draw": 0
+  },
+  "engine_calls_per_move": 4905.434235976789,
+  "training_engine_calls": 33144345.549738217,
+  "training_flops": 26770338000,
+  "flops_per_move": 1884896.9323017409
+ },
+ {
+  "positions": 4500,
+  "sims": 512,
+  "score": 0.92,
+  "se": 0.027129319932501065,
+  "wins": {
+   "a": 92,
+   "b": 8,
+   "draw": 0
+  },
+  "engine_calls_per_move": 32104.59493670886,
+  "training_engine_calls": 33144345.549738217,
+  "training_flops": 16855398000,
+  "flops_per_move": 12246926.450632911,
+  "seed": 0
+ },
+ {
+  "positions": 4500,
+  "sims": 512,
+  "seed": 1,
+  "score": 0.95,
+  "se": 0.021794494717703377,
+  "wins": {
+   "a": 95,
+   "b": 5,
+   "draw": 0
+  },
+  "engine_calls_per_move": 30586.05025125628,
+  "training_engine_calls": 33144345.549738217,
+  "training_flops": 18342639000,
+  "flops_per_move": 11678518.663316583
+ },
+ {
+  "positions": 4500,
+  "sims": 512,
+  "seed": 2,
+  "score": 0.94,
+  "se": 0.023748684174075843,
+  "wins": {
+   "a": 94,
+   "b": 6,
+   "draw": 0
+  },
+  "engine_calls_per_move": 29673.306666666667,
+  "training_engine_calls": 33144345.549738217,
+  "training_flops": 26770338000,
+  "flops_per_move": 11611807.98060606
+ },
+ {
+  "positions": 13500,
+  "sims": 1,
+  "score": 0.67,
+  "se": 0.04702127178203499,
+  "wins": {
+   "a": 67,
+   "b": 33,
+   "draw": 0
+  },
+  "engine_calls_per_move": 31.699152542372882,
+  "training_engine_calls": 99433036.64921466,
+  "training_flops": 108568593000,
+  "flops_per_move": 36722.0,
+  "seed": 0
+ },
+ {
+  "positions": 13500,
+  "sims": 1,
+  "seed": 1,
+  "score": 0.71,
+  "se": 0.04537620521815371,
+  "wins": {
+   "a": 71,
+   "b": 29,
+   "draw": 0
+  },
+  "engine_calls_per_move": 29.14008620689655,
+  "training_engine_calls": 99433036.64921466,
+  "training_flops": 147236859000,
+  "flops_per_move": 36722.0
+ },
+ {
+  "positions": 13500,
+  "sims": 1,
+  "seed": 2,
+  "score": 0.54,
+  "se": 0.04983974317750845,
+  "wins": {
+   "a": 54,
+   "b": 46,
+   "draw": 0
+  },
+  "engine_calls_per_move": 34.8901623686724,
+  "training_engine_calls": 99433036.64921466,
+  "training_flops": 80311014000,
+  "flops_per_move": 36722.0
+ },
+ {
+  "positions": 13500,
+  "sims": 8,
+  "score": 0.6,
+  "se": 0.04898979485566356,
+  "wins": {
+   "a": 60,
+   "b": 40,
+   "draw": 0
+  },
+  "engine_calls_per_move": 706.7104532839963,
+  "training_engine_calls": 99433036.64921466,
+  "training_flops": 108568593000,
+  "flops_per_move": 267584.8233117484,
+  "seed": 0
+ },
+ {
+  "positions": 13500,
+  "sims": 8,
+  "seed": 1,
+  "score": 0.6,
+  "se": 0.04898979485566356,
+  "wins": {
+   "a": 60,
+   "b": 40,
+   "draw": 0
+  },
+  "engine_calls_per_move": 693.246875,
+  "training_engine_calls": 99433036.64921466,
+  "training_flops": 147236859000,
+  "flops_per_move": 263250.8375
+ },
+ {
+  "positions": 13500,
+  "sims": 8,
+  "seed": 2,
+  "score": 0.69,
+  "se": 0.04624932431938871,
+  "wins": {
+   "a": 69,
+   "b": 31,
+   "draw": 0
+  },
+  "engine_calls_per_move": 689.7648376259799,
+  "training_engine_calls": 99433036.64921466,
+  "training_flops": 80311014000,
+  "flops_per_move": 261906.40313549832
+ },
+ {
+  "positions": 13500,
+  "sims": 64,
+  "score": 0.73,
+  "se": 0.044395945760846225,
+  "wins": {
+   "a": 73,
+   "b": 27,
+   "draw": 0
+  },
+  "engine_calls_per_move": 4521.263259402122,
+  "training_engine_calls": 99433036.64921466,
+  "training_flops": 108568593000,
+  "flops_per_move": 1836489.5294117646,
+  "seed": 0
+ },
+ {
+  "positions": 13500,
+  "sims": 64,
+  "seed": 1,
+  "score": 0.81,
+  "se": 0.03923009049186606,
+  "wins": {
+   "a": 81,
+   "b": 19,
+   "draw": 0
+  },
+  "engine_calls_per_move": 4988.599,
+  "training_engine_calls": 99433036.64921466,
+  "training_flops": 147236859000,
+  "flops_per_move": 1801544.598
+ },
+ {
+  "positions": 13500,
+  "sims": 64,
+  "seed": 2,
+  "score": 0.78,
+  "se": 0.04142463035441595,
+  "wins": {
+   "a": 78,
+   "b": 22,
+   "draw": 0
+  },
+  "engine_calls_per_move": 4626.709677419355,
+  "training_engine_calls": 99433036.64921466,
+  "training_flops": 80311014000,
+  "flops_per_move": 1760245.9911012235
+ },
+ {
+  "positions": 13500,
+  "sims": 512,
+  "score": 0.93,
+  "se": 0.02551470164434614,
+  "wins": {
+   "a": 93,
+   "b": 7,
+   "draw": 0
+  },
+  "engine_calls_per_move": 27674.987669543774,
+  "training_engine_calls": 99433036.64921466,
+  "training_flops": 108568593000,
+  "flops_per_move": 11118479.778051788,
+  "seed": 0
+ },
+ {
+  "positions": 13500,
+  "sims": 512,
+  "seed": 1,
+  "score": 0.93,
+  "se": 0.02551470164434614,
+  "wins": {
+   "a": 93,
+   "b": 7,
+   "draw": 0
+  },
+  "engine_calls_per_move": 28045.224909310764,
+  "training_engine_calls": 99433036.64921466,
+  "training_flops": 147236859000,
+  "flops_per_move": 10868202.268440146
+ },
+ {
+  "positions": 13500,
+  "sims": 512,
+  "seed": 2,
+  "score": 0.97,
+  "se": 0.017058722109231986,
+  "wins": {
+   "a": 97,
+   "b": 3,
+   "draw": 0
+  },
+  "engine_calls_per_move": 28986.732165206507,
+  "training_engine_calls": 99433036.64921466,
+  "training_flops": 80311014000,
+  "flops_per_move": 11200072.120150188
+ }
+]
