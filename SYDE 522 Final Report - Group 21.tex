@@ -16,19 +16,19 @@
 
 \title{Short and Descriptive Title}
 % write your names here
-\author{\IEEEauthorblockN{Abc Xyz, Efg Pqr
+\author{\IEEEauthorblockN{Randy Jayasinghe, Qayl Maherali, Shreyansh Thakral, Luke Zhang}}
 % Change your group ID here and Option type
-\IEEEauthorblockA{\textit{SYED 522 -- Group 2, Option A} \\
+\IEEEauthorblockA{\textit{SYDE 522 -- Group 21, Option 2} \\
 \textit{Systems Design Department}\\
 \textit{University of Waterloo, Canada}\\
-\texttt{{\{qmaheral, efg.pqr}\}@uwaterloo}}
+\texttt{{\{rkrjayas, qmaheral, sthakral, l677zhan}\}@uwaterloo}}
 }}
 
 \maketitle
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{abstract}
-Abstract should be around ~300 words max. Do not cite any references here. Abstract and conclusion together are 10\% of the report (5\% each). Even though it is 5\% mark-wise but it is a really important section to grab attention of your readers. So pay attention while writing the abstract. Readers usually continue reading the paper based on the information provided in the abstract.
+A game-playing agent can put its computational power into two places. It can train a model before the game starts, or it can search ahead during the game every time it has to move. We measured how much of one can stand in for the other on a small version of Quoridor, a two-player board game, using a 5x5 board with three walls per player. We compared four kinds of agent: a random player, Monte Carlo Tree Search (MCTS), a neural network trained to copy the moves MCTS picks, and MCTS guided by that network. All compute was counted in one shared unit, a call to the game engine, so search and training costs could sit on the same scale. We crossed five training budgets (0 to 13,500 labeled positions) with four search budgets (1 to 512 simulations per move) and rated every agent in Elo against a fixed MCTS opponent. More training steadily cut the search needed to reach the opponent's level, from about 57 simulations per move with no training to about 11 with 4,500 positions. With 13,500 positions, the network beat the opponent with no search at all. Each tenfold increase in training removed roughly four to nine times the search, a smaller exchange rate than the fifteenfold reported for Hex. The training needed to get there was expensive, costing as many engine calls as about 22,000 moves of search. [One closing sentence on what this means.]
 
 \end{abstract}
 
@@ -41,14 +41,27 @@ Neural Networks, SVM, Linear Regression
 % Sections
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Introduction} \label{sec:intro}
-What is the topic? Why is this problem relevant? list the existing limitations. cite papers (only scientific papers - websites will be penalized) to back your claim. The Introduction section points out the gap in knowledge that the rest of the paper will fill, or the section in which you define and claim your territory within the broad area of research. The last paragraph of introduction generally describes how the paper is organized. \\
-
-\noindent \textbf{Length:} Max 2 columns (1 page)\\
-\noindent \textbf{Marks:} 10\%
+Game-playing programs get stronger in two ways. They can search further ahead during the game, or they can learn from experience before the game starts. The strongest systems, like AlphaGo Zero [Silver 2017], do both: a neural network learns which moves look good, and a tree search uses that knowledge to look ahead. Both kinds of compute cost something. Training happens once and every later game benefits from it. Search has to be paid for again on every move of every game.
+Most comparisons between game-playing methods fix one of these and vary the other, which tells you which agent is stronger. They don't tell you how the two kinds of compute relate to each other. Jones [Jones 2021] measured this directly for AlphaZero-style agents on Hex and found that each tenfold increase in training compute removed about fifteenfold of search. That result comes from one game at one scale, using full self-play reinforcement learning.
+We ask whether a similar relationship shows up in a different game, at a much smaller scale, with a simpler training method. Our agents learn by copying the choices of a search algorithm, a setup known as imitation of search [Anthony 2017]. We count all compute in one unit, a call to the game engine, so the cost of training and the cost of searching can be compared directly.
+[Last paragraph: "The rest of this paper is organized as follows. Section II reviews ... Section III describes ... Section IV presents ... Section V concludes ..."]
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Background}\label{sec:background}
-Background section contains the literature review of the existing approaches for solving the proposed problem. It may also describe any specific method that you're using (lets say SVM). Basically, you want readers to know these topics and the existing literature before describing them your method/study in details.
+2 to 3 columns, 20%. Needs 15 to 20 scientific papers, told as a story grouped by category. One paragraph per paper loses marks. Suggested categories below. Papers marked (suggested) are real papers we haven't read yet, so read them and check the details before citing.
+A. Searching during play
+[Start with how computers first played games by searching ahead. Then Monte Carlo methods, which estimate how good a position is by playing random games from it.]
+UCT [Kocsis and Szepesvári 2006] treats each choice in the search tree as a multi-armed bandit (a problem where you balance trying options you know are good against trying options you haven't explored enough). It gave MCTS a sound rule for where to look next. Coulom (suggested: "Efficient Selectivity and Backup Operators in Monte-Carlo Tree Search", 2006) introduced the name MCTS around the same time. Browne et al. [Browne 2012] survey the many variations since. Li, Fu and Xu [Li 2022] study how to spend a fixed search budget well within MCTS. For Quoridor in particular, Respall et al. [Respall 2018] found that plain MCTS struggles and needs game-specific knowledge to play well.
+B. Learning from search
+[The idea that search results make good training data.]
+Gelly and Silver (suggested: "Combining Online and Offline Knowledge in UCT", ICML 2007) used knowledge learned ahead of time to guide UCT. Guo et al. (suggested: "Deep Learning for Real-Time Atari Game Play Using Offline Monte-Carlo Tree Search Planning", NeurIPS 2014) trained a network to copy MCTS decisions so it could play in real time. Expert iteration [Anthony 2017] made this a loop, where the search teaches the network and the network makes the search better. AlphaGo (suggested: Silver et al., Nature 2016) and AlphaGo Zero [Silver 2017] used the network's move probabilities to steer the search, and AlphaZero (suggested: Silver et al., Science 2018) extended this to chess and shogi. Rosin (suggested: "Multi-armed Bandits with Episode Context", 2011) is where the PUCT selection rule that AlphaZero uses comes from. Later work cut the cost of this training: KataGo (suggested: Wu 2019, "Accelerating Self-Play Learning in Go") and Gumbel AlphaZero (suggested: Danihelka et al., ICLR 2022), which plays well with very few simulations.
+C. How performance grows with compute
+[The scaling story.]
+Research on scaling laws found that model performance improves in a predictable way as data and compute grow (suggested: Hestness et al. 2017, "Deep Learning Scaling is Predictable, Empirically"; Kaplan et al. 2020, "Scaling Laws for Neural Language Models"). Jones [Jones 2021] brought this to board games and measured the trade between training compute and search compute. Recent work on language models asks the same question about spending compute at answer time (suggested: Snell et al. 2024, "Scaling LLM Test-Time Compute Optimally Can Be More Effective Than Scaling Model Parameters").
+D. Models used in this study
+[Short. The MLP trained with Adam (suggested: Kingma and Ba, ICLR 2015), random forests (suggested: Breiman 2001, "Random Forests"), and the Elo rating system (suggested: Elo 1978, "The Rating of Chessplayers, Past and Present").]
+Replace milestone reference [4] (the HExIt GitHub repo). It's a website, and websites get penalized.
+
 
 \subsection{SVM}
 Support Vector Machine is a supervised machine learning method invested by Vladimir Vapnik. And more details and citations.
