@@ -14,15 +14,16 @@
 \begin{document}
 
 
-\title{Short and Descriptive Title}
+\title{Spending Compute Before Play or During Play: A Study of Search and Learning on Quoridor}
 % write your names here
-\author{\IEEEauthorblockN{Abc Xyz, Efg Pqr
-% Change your group ID here and Option type
-\IEEEauthorblockA{\textit{SYED 522 -- Group 2, Option A} \\
+\author{
+\IEEEauthorblockN{Randy Jayasinghe, Qayl Maherali, Shreyansh Thakral, Luke Zhang}
+\IEEEauthorblockA{\textit{SYDE 522 -- Group 21, Option 2} \\
 \textit{Systems Design Department}\\
 \textit{University of Waterloo, Canada}\\
-\texttt{{\{rkrjayas, qmaheral, sthakral, l677zhan}\}@uwaterloo}}
-}}
+\texttt{\{rkrjayas, qmaheral, sthakral, l677zhan\}@uwaterloo.ca}
+}
+}
 
 \maketitle
 
@@ -34,7 +35,7 @@ A game-playing agent can put its computational power into two places. It can tra
 
 \begin{IEEEkeywords}
 % 2-5 keywords don't use generics ones like Machine-Learning (be more specific)
-Neural Networks, SVM, Linear Regression 
+Monte Carlo Tree Search, neural networks, imitation learning, compute trade-offs, game playing
 \end{IEEEkeywords}
 
 
@@ -64,68 +65,172 @@ Replace milestone reference [4] (the HExIt GitHub repo). It's a website, and web
 
 
 \subsection{SVM}
-Support Vector Machine is a supervised machine learning method invested by Vladimir Vapnik. And more details and citations.
-
-\subsection{ANN}
-This is another subsection about ANNs. Backpropagation enables training~\cite{werbos1990backpropagation}. More details and citation to be added. \\
-
-If you're using the Option 1 as your project, this will be the major section for your report. Make sure, you divide this section into multiple sub-sections for the better organization. You should aim to have peer-reviewed citations (25-30 citations). Check the final project paper instructions for more details. \\
-
-\noindent \textbf{Length:} 2 columns (Option 2, 3), 4-5 columns  (Option 1)\\
-\noindent \textbf{Marks:} 20\% (Option 2, 3), 40\% (Option 1)
+Left here as a placeholder in case we need subsections. Can delete if not.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Method - Q \& R} \label{sec:method}
-If you're using Option 2 or 3 then describe your method here. If you are using Option 1 you should call this "Main State-of-the-Art". You may use figures and diagrams. Prefer high-quality/high-res images. For example, check the UW campus Figure~\ref{fig:uw-campus}.Check the final project paper instructions for more details. Check the final project paper instructions for more details.\\
-
-\begin{figure}[tbh]
-\centering
-\caption{UW Campus. Every caption should have a one liner summary followed by the detailed description. Every figure should be refereed within the text. \label{fig:uw-campus}}
-\end{figure}
-
-
-\noindent \textbf{Length:} 2-3 columns (Option 2, 3), 2 columns (Option 1) \\
-\noindent \textbf{Marks:} 20\% (Option 2, 3), 10\% (Option 1)
+\section{Method} \label{sec:method}
+2 to 3 columns, 20\%. 3 to 5 approaches, each with why it matters. Describe the algorithm and keep math short. No code details.
+A. The game and the cost unit
+Quoridor is a two-player board game. Each player has a pawn and tries to reach the far side of the board. On a turn, a player either moves their pawn one square or places a wall that blocks two squares' worth of movement. A wall can never cut a player off completely from their goal. We use a 5x5 board with three walls each, which keeps games short (about 34 moves on average) while walls still matter. In random play, neither player wins much more often than the other (444 to 536 out of 1,000 games, with 20 unfinished).
+Every agent's compute is counted in engine calls: each time the engine works out the position after a move, plus each time it checks that a wall leaves both players a path to their goal. Every agent has to do these operations to think about the game, and the count comes out the same on any computer. Network arithmetic doesn't show up in engine calls, so we count it separately in FLOPs (floating-point operations, the multiplications and additions inside the network).
+B. Monte Carlo Tree Search (search during play)
+MCTS builds a tree of possible futures and runs a fixed number of simulations per move. Each simulation has four steps:
+Select: walk down the tree, picking at each step the move with the best UCT score: its average result so far, plus a bonus that is larger for moves that haven't been tried much.
+Expand: add one new move to the tree.
+Simulate: play random moves until the game ends.
+Backpropagate: record the result at every step of the path.
+After all simulations, it plays the move it visited most. It needs no training, so it marks the zero-training end of our study. [Why it matters: UCT is the base nearly every later game-search method builds on.]
+C. A network that copies MCTS (training before play)
+We let MCTS play against itself and save every position along the way. Each position is labeled with how MCTS spread its visits over the possible moves, the same kind of label AlphaGo Zero uses [Silver 2017]. The classifiers we used take one label per example, so we keep the move MCTS visited most. Before saving, the board gets flipped so it's always shown from the point of view of the player about to move, which lets one model play both sides.
+The board is described with 85 numbers: where each pawn is, which wall slots are filled, how many walls each player has left, and whose turn it is. The model picks from 57 possible moves (25 squares and 32 wall slots), and illegal moves are ignored when it plays. During a game the model looks at the board once and plays its top legal move, with no search.
+We tried two kinds of model on the same data. One is a multilayer perceptron (MLP), a small neural network with one hidden layer of 128 units. The other is a random forest, a group of decision trees that vote. Our milestone planned a single decision tree, but in early tests it played no better than random, so we used a forest. [Why it matters: copying search is the learning step in expert iteration and AlphaGo Zero.]
+D. MCTS guided by the network (a mix of both)
+This agent runs MCTS but asks the trained MLP how promising each move looks. That opinion is the move's prior. It chooses which move to explore with the PUCT rule from AlphaZero:
+score = $average result + c \times prior \times \sqrt{(parent visits)} / (1 + child visits)$
+Moves the network likes get explored earlier and more often. As a move collects visits, its real results take over. To keep the search from ignoring a good move the network rates at zero, 10% of every prior is spread evenly over all legal moves. Results still come from random playouts. This agent spends compute both before play (training) and during play (search). [Why it matters: this is how AlphaGo Zero and AlphaZero play.]
+E. Measuring strength
+Every agent plays 100 games against a fixed opponent, the anchor: plain MCTS with 64 simulations per move. Each agent moves first in half the games. Its score (wins plus half of draws, out of 100) becomes an Elo rating relative to the anchor:
+$Elo = 400 \times log_{10}(score / (1 - score))$
+The anchor sits at 0. An agent at +100 wins about 64% of its games against it, and one at −100 wins about 36%.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Results \& Analysis - S} \label{sec:results}
-If you're using Option 1 then the section headline becomes ``Analysis'' only. Here you discuss the datasets used, experiments details, and the results. You may divide this section into multiple sub-sections as desired. This is another major section of the report. Be comprehensive about how you conducted the experiments, datasets, and the results and discussions. You should use graphs, plots, tables to present the results. For example, some results are presented in Table~\ref{tab:results}. Check the final project paper instructions for more details~\cite{test_1}\\
+\section{Results \& Analysis} \label{sec:results}
+4 columns, 35%, the biggest section. Needs: the data, experimental details (tuning, optimizer, layers, metrics), results in tables, and limitations.
+A. Data
+We generated 540 games of MCTS playing against itself, with 100 simulations per move, giving 18,476 labeled positions. Generating each position cost about 7,365 engine calls. Positions from the same game look almost alike, so a model tested on positions from a game it trained on would look better than it is. To prevent that, every split keeps whole games together. We held out 20% of the games as a test set (3,757 positions) and used the other 80% for training (14,719 positions).
+B. Experimental details
+We tuned each model with 5-fold cross-validation on the training games, grouped by game. The training games are cut into 5 parts, the model trains on 4 and gets scored on the fifth, and this repeats so every part is left out once. For the MLP we tuned alpha, the strength of the penalty that keeps its weights small and fights overfitting. For the forest we tuned max depth, how many questions deep each tree can go. The MLP trained with the Adam optimizer and stopped early once held-out accuracy stopped improving. The forest used 200 trees. The metric during tuning was accuracy: how often the model's top move matched MCTS's.
+Table I. Model tuning and test accuracy. Cross-validation picked each setting, and the test set was used once at the end.
+Model
+Setting tried
+Best
+CV accuracy
+Test accuracy
+MLP
+alpha: 0.0001, 0.001, 0.01, 0.1, 1
+0.001
+0.462
+0.475
+Random forest
+max depth: 5, 10, 20, unlimited
+20
+0.504
+0.510
+Always guess the most common move
 
-\begin{table}[bt]
-\caption{Result on test data. Table captions in the template is at the top (this is different from figures). The caption formatting is the same way, one liner summary followed by the detailed description. Always refer you table inside the text.\label{tab:results}}
-\centering
- \begin{tabular}{c c c c} 
- \toprule
- Col1 & Col2 & Col2 & Col3 \\ [0.5ex] 
- \midrule
- 1 & 6 & 87837 & 787 \\ 
- 2 & 7 & 78 & 5415 \\
- 3 & 545 & 778 & 7507 \\
- 4 & 545 & 18744 & 7560 \\
- 5 & 88 & 788 & 6344 \\ [1ex] 
- \bottomrule
- \end{tabular}
-\end{table}
 
-\noindent \textbf{Length:} 4 columns (Option 2, 3), 2-3 columns (Option 1)\\
-\noindent \textbf{Marks:} 35\% (Option 2, 3), 20\% (Option 1)
+
+
+
+
+0.097
+
+Cross-validation and test accuracy land within about 0.01 of each other for both models, so the models aren't overfitting and keeping games together worked.
+[Compare with the papers: AlphaGo Zero trains on the full visit distribution with a much deeper network and far more data. Say how ours differs and why.]
+The grid. We crossed five training budgets (0, 500, 1,500, 4,500 and 13,500 labeled positions) with four search budgets (1, 8, 64 and 512 simulations per move). With no training, 1 simulation is a random player and the rest are plain MCTS. With training, 1 simulation means the MLP plays alone and the rest are guided MCTS. Training a network involves some luck, since it starts from random weights, so each trained level was trained 3 times with different random seeds and the results were averaged. That's 52 runs of 100 games each.
+C. Results
+Table II. Elo against the anchor (MCTS-64 = 0). Rows are training positions, columns are simulations per move. Errors cover both game luck and training luck.
+Training positions
+1 (no search)
+8
+64
+512
+0
+−676 ± 124 (random)
+−346 ± 53
++21 ± 35
++315 ± 50
+500
+−676 ± 177
+−244 ± 37
+−42 ± 20
++311 ± 33
+1,500
+−173 ± 52
+−63 ± 20
++70 ± 21
++417 ± 40
+4,500
+−42 ± 20
+−26 ± 20
++131 ± 24
++468 ± 41
+13,500
++100 ± 39
++92 ± 22
++213 ± 24
++489 ± 43
+
+[Figure 1: Elo against simulations per move, one line per training budget. It's in section 7 of the notebook.]
+At every search budget, more training gave a higher rating, and at every training budget, more search did too. The gap between training levels is largest at low search: at 8 simulations, 13,500 positions rates about 440 Elo above no training. At 512 simulations all lines get close, so with enough search the network matters less. The 13,500-position MLP beat the anchor with no search at all, and it did so in all three seeds (+123, +156 and +28).
+Table III. Search needed to match the anchor, by training budget. Found by interpolating between the grid's search budgets where Elo crosses 0.
+Training positions
+Engine calls to generate the data
+Simulations per move needed
+0
+0
+about 57
+500
+3.7 million
+about 82
+1,500
+11 million
+about 21
+4,500
+33 million
+about 11
+13,500
+99 million
+1 or fewer
+
+[Figure 2: the trade-off curve. Also in section 7.]
+From 1,500 to 4,500 positions, three times the training cut the search needed by about 1.9 times, which works out to about 4 times less search per tenfold training. Measured from 500 to 4,500 it's closer to 9 times. Both fall short of the 15 times Jones found on Hex [Jones 2021]. [A sentence on possible reasons: smaller game, one-step imitation with no self-play loop, a much smaller network.]
+The 500-position network needs about 82 simulations to match the anchor, a bit more than plain MCTS needs, though that gap is within the noise. A network trained on that little data doesn't know enough to help the search.
+Training also has a price. The 99 million engine calls spent generating 13,500 positions equal about 22,000 moves of the anchor's search. Training only pays off when the network gets used for many games. [Optional: training FLOPs went from $2.5 \times 10^9$ at 500 positions to $1.1 \times 10^{11}$ at 13,500, and one network look costs about $3.7 \times 10^4$ FLOPs, tiny next to search.]
+Model type. On the same training data, the forest copied MCTS slightly better than the MLP (0.51 against 0.48 test accuracy) and played much better alone: 0.70 against the anchor, where the MLP scored 0.42. Against random play, both did well (forest 0.92, MLP 0.85). Combined with the single decision tree's failure in our milestone tests, this shows the choice of model affects how well a copied policy plays, on top of how much data it gets.
+D. Limitations
+Small game. A 5x5 board with three walls is far simpler than full Quoridor (9x9, ten walls), so the exchange rate might change at full size.
+One round of imitation. Our network copies a fixed MCTS once. AlphaZero and Jones use a loop where the network keeps improving the search that trains it.
+The last point is only a bound. The 13,500-position network already beats the anchor with no search, so all we know is that it needs 1 simulation or fewer. The curve can't show where it would really land, which makes its last drop hard to read.
+Training luck. Ratings for the 13,500-position network ranged from +28 to +156 across seeds, and a network trained on all 14,719 training positions scored lower than all three. Three seeds may not capture all of this variation.
+Random playouts. Search quality depends on random games, which are a weak estimate of a position. A learned value estimate, as in AlphaZero, would change the numbers.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Conclusions - Q \& R} \label{section:conclusion}
-Summarize your report with concluding remarks. Some future studies or recommendations are strongly recommended.\\
+Conclusions
+About half a page, shares 10\% with the abstract. Must answer: what's the best approach, is the problem solved, and future work.
+[What's the best approach? The guided search with the most training was the strongest at every search budget, so combining both kinds of compute won. If compute during play is limited, a well-trained network alone already beats plain MCTS at 64 simulations.]
+[Is the problem solved? No. We measured the trade-off at one small scale on one game, and the exchange rate we found has a wide range.]
+[Future work: a self-play loop where the network keeps improving, a value network to replace random playouts, larger boards to see if the rate changes with scale, more seeds and training levels to tighten the curve.]
 
-\noindent \textbf{Length:} 1 column (1/2 page)\\
-\noindent \textbf{Marks:} 10\% (Conclusion + Abstract together)
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{references} \label{section:ref}
-References here. Only references that have been cited in the paper~\cite{abu2021cyto}. \emph{This section by itself can be removed since it will be generated automatically.} They do \textbf{not} count towards your 6 pages limit.\\
+Can probably be auto-generated with BibTeX.
 
-\noindent \textbf{Length:} 2 columns (Option 2, 3), 3 columns (Option 1)\\
-\noindent \textbf{Marks:} 5\% (Option 2, 3), 10\% (Option 1)
-
-% \bibliographystyle{unsrt}
-% \bibliography{IEEEexample}
-
+15 to 20 scientific papers. Only cite what you actually read. Read and check every "suggested" paper before adding it.
+From the milestone:
+A. L. Jones, "Scaling Scaling Laws With Board Games," arXiv:2104.03113, 2021.
+Y. Li, M. C. Fu, and J. Xu, "An Optimal Computing Budget Allocation Tree Policy for Monte Carlo Tree Search," IEEE Trans. Automatic Control, vol. 67, no. 6, pp. 2685–2699, 2022.
+T. Anthony, Z. Tian, and D. Barber, "Thinking Fast and Slow With Deep Learning and Tree Search," arXiv:1705.08439, 2017.
+D. Silver et al., "Mastering the Game of Go Without Human Knowledge," Nature, vol. 550, pp. 354–359, 2017.
+L. Kocsis and C. Szepesvári, "Bandit Based Monte-Carlo Planning," Lecture Notes in Computer Science, vol. 4212, pp. 282–293, 2006.
+C. B. Browne et al., "A Survey of Monte Carlo Tree Search Methods," IEEE Trans. Computational Intelligence and AI in Games, vol. 4, no. 1, pp. 1–43, 2012.
+V. Massagué Respall, J. A. Brown, and H. Aslam, "Monte Carlo Tree Search for Quoridor," GAME-ON 2018.
+Suggested, to read and check first:
+D. Silver et al., "Mastering the Game of Go with Deep Neural Networks and Tree Search," Nature, 2016.
+D. Silver et al., "A General Reinforcement Learning Algorithm That Masters Chess, Shogi, and Go Through Self-Play," Science, 2018.
+R. Coulom, "Efficient Selectivity and Backup Operators in Monte-Carlo Tree Search," Computers and Games, 2006.
+S. Gelly and D. Silver, "Combining Online and Offline Knowledge in UCT," ICML, 2007.
+X. Guo et al., "Deep Learning for Real-Time Atari Game Play Using Offline Monte-Carlo Tree Search Planning," NeurIPS, 2014.
+C. D. Rosin, "Multi-Armed Bandits with Episode Context," Annals of Mathematics and Artificial Intelligence, 2011.
+D. J. Wu, "Accelerating Self-Play Learning in Go," arXiv:1902.10565, 2019.
+I. Danihelka et al., "Policy Improvement by Planning with Gumbel," ICLR, 2022.
+J. Hestness et al., "Deep Learning Scaling is Predictable, Empirically," arXiv:1712.00409, 2017.
+J. Kaplan et al., "Scaling Laws for Neural Language Models," arXiv:2001.08361, 2020.
+C. Snell et al., "Scaling LLM Test-Time Compute Optimally Can Be More Effective Than Scaling Model Parameters," arXiv:2408.03314, 2024.
+D. P. Kingma and J. Ba, "Adam: A Method for Stochastic Optimization," ICLR, 2015.
+L. Breiman, "Random Forests," Machine Learning, vol. 45, pp. 5–32, 2001.
+A. E. Elo, The Rating of Chessplayers, Past and Present, Arco, 1978.
 
 \end{document}
