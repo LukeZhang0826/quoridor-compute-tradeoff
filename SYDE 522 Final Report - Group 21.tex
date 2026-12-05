@@ -93,17 +93,17 @@ We tried two kinds of model on the same data. One is a multilayer perceptron (ML
 D. MCTS guided by the network (a mix of both)
 This agent runs MCTS but asks the trained MLP how promising each move looks. That opinion is the move's prior. It chooses which move to explore with the PUCT rule from AlphaZero:
 score = $average result + c \times prior \times \sqrt{(parent visits)} / (1 + child visits)$
-Moves the network likes get explored earlier and more often. As a move collects visits, its real results take over. To keep the search from ignoring a good move the network rates at zero, 10% of every prior is spread evenly over all legal moves. Results still come from random playouts. This agent spends compute both before play (training) and during play (search). [Why it matters: this is how AlphaGo Zero and AlphaZero play.]
+Moves the network likes get explored earlier and more often. As a move collects visits, its real results take over. To keep the search from ignoring a good move the network rates at zero, 10\% of every prior is spread evenly over all legal moves. Results still come from random playouts. This agent spends compute both before play (training) and during play (search). [Why it matters: this is how AlphaGo Zero and AlphaZero play.]
 E. Measuring strength
 Every agent plays 100 games against a fixed opponent, the anchor: plain MCTS with 64 simulations per move. Each agent moves first in half the games. Its score (wins plus half of draws, out of 100) becomes an Elo rating relative to the anchor:
 $Elo = 400 \times log_{10}(score / (1 - score))$
-The anchor sits at 0. An agent at +100 wins about 64% of its games against it, and one at −100 wins about 36%.
+The anchor sits at 0. An agent at +100 wins about 64\% of its games against it, and one at $-$100 wins about 36\%.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Results \& Analysis} \label{sec:results}
-4 columns, 35%, the biggest section. Needs: the data, experimental details (tuning, optimizer, layers, metrics), results in tables, and limitations.
+4 columns, 35\%, the biggest section. Needs: the data, experimental details (tuning, optimizer, layers, metrics), results in tables, and limitations.
 A. Data
-We generated 540 games of MCTS playing against itself, with 100 simulations per move, giving 18,476 labeled positions. Generating each position cost about 7,365 engine calls. Positions from the same game look almost alike, so a model tested on positions from a game it trained on would look better than it is. To prevent that, every split keeps whole games together. We held out 20% of the games as a test set (3,757 positions) and used the other 80% for training (14,719 positions).
+We generated 540 games of MCTS playing against itself, with 100 simulations per move, giving 18,476 labeled positions. Generating each position cost about 7,365 engine calls. Positions from the same game look almost alike, so a model tested on positions from a game it trained on would look better than it is. To prevent that, every split keeps whole games together. We held out 20\% of the games as a test set (3,757 positions) and used the other 80\% for training (14,719 positions).
 B. Experimental details
 We tuned each model with 5-fold cross-validation on the training games, grouped by game. The training games are cut into 5 parts, the model trains on 4 and gets scored on the fifth, and this repeats so every part is left out once. For the MLP we tuned alpha, the strength of the penalty that keeps its weights small and fights overfitting. For the forest we tuned max depth, how many questions deep each tree can go. The MLP trained with the Adam optimizer and stopped early once held-out accuracy stopped improving. The forest used 200 trees. The metric during tuning was accuracy: how often the model's top move matched MCTS's.
 Table I. Model tuning and test accuracy. Cross-validation picked each setting, and the test set was used once at the end.
@@ -142,23 +142,23 @@ Training positions
 64
 512
 0
-−676 ± 124 (random)
-−346 ± 53
+$-$676 ± 124 (random)
+$-$346 ± 53
 +21 ± 35
 +315 ± 50
 500
-−676 ± 177
-−244 ± 37
-−42 ± 20
+$-$676 ± 177
+$-$244 ± 37
+$-$42 ± 20
 +311 ± 33
 1,500
-−173 ± 52
-−63 ± 20
+$-$173 ± 52
+$-$63 ± 20
 +70 ± 21
 +417 ± 40
 4,500
-−42 ± 20
-−26 ± 20
+$-$42 ± 20
+$-$26 ± 20
 +131 ± 24
 +468 ± 41
 13,500
