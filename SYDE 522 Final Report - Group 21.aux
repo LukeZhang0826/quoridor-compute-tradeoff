@@ -1,15 +1,106 @@
 \relax 
-\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction - Q \& R}{1}{}\protected@file@percent }
+\citation{silver2017mastering}
+\citation{chaslot2008progressive}
+\citation{jones2021scaling}
+\citation{anthony2017thinking}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{}\protected@file@percent }
 \newlabel{sec:intro}{{I}{1}{}{section.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {II}Background - Q \& R}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {II}Background}{1}{}\protected@file@percent }
 \newlabel{sec:background}{{II}{1}{}{section.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}SVM}{2}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {III}Method}{2}{}\protected@file@percent }
-\newlabel{sec:method}{{III}{2}{}{section.3}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {IV}Results \& Analysis}{2}{}\protected@file@percent }
-\newlabel{sec:results}{{IV}{2}{}{section.4}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {V}Conclusions - Q \& R}{3}{}\protected@file@percent }
-\newlabel{section:conclusion}{{V}{3}{}{section.5}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {VI}references}{4}{}\protected@file@percent }
-\newlabel{section:ref}{{VI}{4}{}{section.6}{}}
-\gdef \@abspage@last{4}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}Monte Carlo Tree Search and UCT}{1}{}\protected@file@percent }
+\citation{kocsis2006bandit}
+\citation{browne2012survey}
+\citation{li2020optimal}
+\citation{respall2018quoridor}
+\citation{gelly2007combining}
+\citation{guo2014deep}
+\citation{anthony2017thinking}
+\citation{silver2017mastering}
+\citation{silver2016mastering}
+\citation{silver2018general}
+\citation{rosin2011bandits}
+\citation{hestness2017deep}
+\citation{kaplan2020scaling}
+\citation{jones2021scaling}
+\citation{snell2025scaling}
+\citation{kingma2015adam}
+\citation{breiman2001random}
+\citation{elo1978rating}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Training networks from search results}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-C}}Scaling laws for training and search compute}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-D}}Models and rating system used in this study}{2}{}\protected@file@percent }
+\citation{browne2012survey}
+\citation{kocsis2006bandit}
+\citation{silver2017mastering}
+\citation{breiman2001random}
+\citation{anthony2017thinking,silver2017mastering}
+\citation{silver2018general}
+\citation{silver2017mastering,silver2018general}
+\@writefile{toc}{\contentsline {section}{\numberline {III}Method}{3}{}\protected@file@percent }
+\newlabel{sec:method}{{III}{3}{}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Introduction to Quoridor and unit of compute cost}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Random player baseline}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Monte Carlo Tree Search}{3}{}\protected@file@percent }
+\newlabel{sec:mcts}{{\mbox  {III-C}}{3}{}{subsection.3.3}{}}
+\newlabel{eq:uct}{{1}{3}{}{equation.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Neural network trained to imitate MCTS}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-E}}MCTS guided by the neural network}{3}{}\protected@file@percent }
+\newlabel{eq:puct}{{2}{3}{}{equation.2}{}}
+\citation{elo1978rating}
+\citation{kingma2015adam}
+\citation{breiman2001random}
+\citation{silver2017mastering}
+\citation{silver2016mastering}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-F}}Measuring playing strength with Elo}{4}{}\protected@file@percent }
+\newlabel{eq:elo}{{3}{4}{}{equation.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Results \& Analysis}{4}{}\protected@file@percent }
+\newlabel{sec:results}{{IV}{4}{}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Dataset}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Experimental Details}{4}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Hyperparameter Selection and Imitation Accuracy}}{4}{}\protected@file@percent }
+\newlabel{tab:tuning}{{I}{4}{}{table.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Imitation Accuracy and Playing Strength}{4}{}\protected@file@percent }
+\citation{jones2021scaling}
+\citation{jones2021scaling}
+\citation{jones2021scaling}
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Elo for Each Training and Search Budget}}{5}{}\protected@file@percent }
+\newlabel{tab:grid}{{II}{5}{}{table.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Elo rises with search budget for every training budget. The dashed gray line is the untrained agent, the dotted line marks the anchor, and training has its largest effect at low search budgets.}}{5}{}\protected@file@percent }
+\newlabel{fig:grid}{{1}{5}{}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}Training $\times $ Search Grid}{5}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Search Needed to Match the Anchor}}{5}{}\protected@file@percent }
+\newlabel{tab:tradeoff}{{III}{5}{}{table.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces The search needed to match the anchor falls as training compute grows, shown here on log--log axes. The 13,500-position point is an upper bound, and the dash-dot line shows the slope Jones reported for Hex \cite  {jones2021scaling}.}}{5}{}\protected@file@percent }
+\newlabel{fig:tradeoff}{{2}{5}{}{figure.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-E}}Exchange Rate Between Training and Search}{5}{}\protected@file@percent }
+\citation{jones2021scaling}
+\citation{anthony2017thinking,silver2018general}
+\citation{jones2021scaling}
+\bibstyle{IEEEtran}
+\bibdata{references}
+\bibcite{silver2017mastering}{1}
+\bibcite{chaslot2008progressive}{2}
+\bibcite{jones2021scaling}{3}
+\bibcite{anthony2017thinking}{4}
+\bibcite{kocsis2006bandit}{5}
+\bibcite{browne2012survey}{6}
+\bibcite{li2020optimal}{7}
+\bibcite{respall2018quoridor}{8}
+\bibcite{gelly2007combining}{9}
+\bibcite{guo2014deep}{10}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-F}}Cost of Training}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-G}}Limitations}{6}{}\protected@file@percent }
+\newlabel{sec:limits}{{\mbox  {IV-G}}{6}{}{subsection.4.7}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}Conclusions}{6}{}\protected@file@percent }
+\newlabel{section:conclusion}{{V}{6}{}{section.5}{}}
+\@writefile{toc}{\contentsline {section}{References}{6}{}\protected@file@percent }
+\bibcite{silver2016mastering}{11}
+\bibcite{silver2018general}{12}
+\bibcite{rosin2011bandits}{13}
+\bibcite{hestness2017deep}{14}
+\bibcite{kaplan2020scaling}{15}
+\bibcite{snell2025scaling}{16}
+\bibcite{kingma2015adam}{17}
+\bibcite{breiman2001random}{18}
+\bibcite{elo1978rating}{19}
+\gdef \@abspage@last{7}
