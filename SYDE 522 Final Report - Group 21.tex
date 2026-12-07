@@ -8,6 +8,7 @@
 \usepackage{textcomp}
 \usepackage{xcolor}
 \usepackage{booktabs}
+\usepackage{url}
 
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
     T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
@@ -42,7 +43,7 @@ Monte Carlo Tree Search, neural networks, imitation learning, compute trade-offs
 % Sections
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Introduction - Q \& R} \label{sec:intro}
-Game-playing programs get stronger in two ways. They can search further ahead during the game for better moves, or they can learn from experience before the game starts. The strongest systems, like AlphaGo Zero \cite{silver2017mastering}, do both: a neural network learns which moves look beneficial, and a tree search uses that knowledge to look ahead. Both kinds of compute have an assigned cost. Training happens once and every later game benefits from it, while search has to be paid for on every move of every game.
+Game-playing programs get stronger in two ways. They can search further ahead during the game for better moves, or they can learn from experience before the game starts. The strongest systems, like AlphaGo Zero \cite{silver2017mastering}, do both: a neural network learns which moves look beneficial, and a tree search uses that knowledge to look ahead. Both kinds of compute have an assigned cost. The cost of training is paid once, before any game is played. The cost of search comes back on every move of every game.
 
 For example, Chaslot et al. compared progressive strategies for Monte Carlo Tree Search by measuring their effect on playing strength in Go \cite{chaslot2008progressive}. This evaluates search improvements, while the relationship between training compute and search compute is examined directly in fewer studies. In "Scaling Scaling Laws with Board Games" by Andy L. Jones \cite{jones2021scaling}, the relationship between training compute and effectiveness of search was measured directly for AlphaZero-style agents on Hex. In the experiments run, it was found that each tenfold increase in training compute removed about fifteenfold of search.
 That result comes from one game at one scale, using full self-play reinforcement learning. However, there exists little information on whether a relationship can be observed between compute spent on training and compute spent on search, and what the benefits to that approach could be.
@@ -59,14 +60,14 @@ Game-playing programs have long used lookahead search: from the current position
 
 A key step in advancing searching and tree algorithms was the discovery and implementation of Upper Confidence bounds applied to Trees (UCT), a subset of MCTS which applies upper-confidence-bound ideas from multi-armed bandits to choose which child of the search tree to explore. Its selection rule balances moves with high observed value against moves that have received relatively few simulations. This gives search a principled way to allocate a fixed simulation budget, while remaining compatible with domains where an accurate hand-designed evaluation function is difficult to build \cite{kocsis2006bandit}. Later work developed many variants and applications of MCTS, including changes to selection, expansion, and backup. Browne et al. surveys this family of methods and its strengths and limitations \cite{browne2012survey}. Additionally, there has been much research done towards optimizing the search-budget allocation, including Li et. al doing a study on how to distribute a limited computation budget within MCTS \cite{li2020optimal}.
 
-However, it is worth noting that the generality of MCTS does not guarantee strong play in every game. In Quoridor, the game used in this experiment, legal wall placement and the requirement that both players retain a route to their goals create game-specific strategic and computational challenges. A study that focuses on Quoridor and the performance of MCTS on it by Respall et. al reports that plain MCTS struggles and benefits from game-specific knowledge \cite{respall2018quoridor}. This motivates the baseline of pure MCTS used in the study described in this report, and its investigation of whether a learned move policy can help search spend a limited simulation budget more effectively.
+However, it is worth noting that the generality of MCTS does not guarantee strong play in every game. In Quoridor, the game used in this experiment, legal wall placement and the requirement that both players retain a route to their goals create game-specific strategic and computational challenges. Respall et al. report that plain MCTS plays Quoridor poorly on its own and improves once it is given game-specific knowledge \cite{respall2018quoridor}. This motivates the baseline of pure MCTS used in the study described in this report, and its investigation of whether a learned move policy can help search spend a limited simulation budget more effectively.
 
 \subsection{Learning from search}
 Another purpose of search algorithms in the context of game playing would be as a source of supervision. The move choices or visit counts dictated by the search provide labels from which a model can learn a policy that generalizes across positions. This creates a useful division of work. Search spends more compute power to make a decision in a particular position, and a trained model invests a large portion of compute power upfront to compress recurring patterns from many such decisions. This can produce a move quickly on a new position. Related to this, Gelly and Silver explored combining learned knowledge with UCT, using prior knowledge to guide online search \cite{gelly2007combining}. Additionally, Guo et al. showed that policies trained from offline MCTS planning can support fast action selection in Atari games \cite{guo2014deep}.
 
-An algorithm that improves upon and develops this idea is the Expert Iteration (ExIt) algorithm, which implements the idea into a feedback loop, wherein a search procedure generates improved decisions, a learner generalizes them, and the learned policy then guides subsequent search \cite{anthony2017thinking}. AlphaGo and AlphaZero demonstrate powerful versions of practical implementations of this pattern, using neural networks to guide tree search and using search outcomes to train the networks \cite{silver2017mastering}\cite{silver2016mastering}\cite{silver2018general}. In particular, the PUCT selection rule enforced by AlphaZero uses policy probabilities as priors, directing early simulations toward moves the network considers promising. A precursor to this approach is implemented in the bandit formulation by Rosin \cite{rosin2011bandits}.
+An algorithm that improves upon and develops this idea is the Expert Iteration (ExIt) algorithm, which implements the idea into a feedback loop, wherein a search procedure generates improved decisions, a learner generalizes them, and the learned policy then guides subsequent search \cite{anthony2017thinking}. AlphaGo and AlphaZero demonstrate powerful versions of practical implementations of this pattern, using neural networks to guide tree search and using search outcomes to train the networks \cite{silver2017mastering}\cite{silver2016mastering}\cite{silver2018general}. In particular, the Predictor + UCT (PUCT) selection rule in AlphaZero uses policy probabilities as priors, directing early simulations toward moves the network considers promising. A precursor to this approach is implemented in the bandit formulation by Rosin \cite{rosin2011bandits}.
 
-The present project uses only part of that cycle. MCTS self-play supplies labeled positions, and an MLP learns to predict the most-visited move. A guided agent then uses the policy of the MLP to prioritize MCTS exploration. The model is not retrained from the results of its guided search, so this experiment evaluates a one-round transfer of knowledge from search to policy, rather than iterative self-improvement. This distinction matters when comparing the compute trade-off in the project with results from systems such as ExIt and AlphaZero.
+In our project, MCTS played against itself to make labeled positions, and we trained a multilayer perceptron (MLP), a small neural network, on them to predict the move MCTS visited the most. The guided agent then used that MLP to decide which moves to look at first. We never retrained the MLP on the guided agent's own games, though, while ExIt and AlphaZero keep retraining their networks on their search results over many rounds. So our results only show what one round of training can do, and the trade-off could look quite different in those systems.
 
 \subsection{How performance grows with compute}
 [The scaling story.]
@@ -77,29 +78,51 @@ Replace milestone reference [4] (the HExIt GitHub repo). It's a website, and web
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Method} \label{sec:method}
-2 to 3 columns, 20\%. 3 to 5 approaches, each with why it matters. Describe the algorithm and keep math short. No code details.
-A. The game and the cost unit
-Quoridor is a two-player board game. Each player has a pawn and tries to reach the far side of the board. On a turn, a player either moves their pawn one square or places a wall that blocks two squares' worth of movement. A wall can never cut a player off completely from their goal. We use a 5x5 board with three walls each, which keeps games short (about 34 moves on average) while walls still matter. In random play, neither player wins much more often than the other (444 to 536 out of 1,000 games, with 20 unfinished).
-Every agent's compute is counted in engine calls: each time the engine works out the position after a move, plus each time it checks that a wall leaves both players a path to their goal. Every agent has to do these operations to think about the game, and the count comes out the same on any computer. Network arithmetic doesn't show up in engine calls, so we count it separately in FLOPs (floating-point operations, the multiplications and additions inside the network).
-B. Monte Carlo Tree Search (search during play)
-MCTS builds a tree of possible futures and runs a fixed number of simulations per move. Each simulation has four steps:
-Select: walk down the tree, picking at each step the move with the best UCT score: its average result so far, plus a bonus that is larger for moves that haven't been tried much.
-Expand: add one new move to the tree.
-Simulate: play random moves until the game ends.
-Backpropagate: record the result at every step of the path.
-After all simulations, it plays the move it visited most. It needs no training, so it marks the zero-training end of our study. [Why it matters: UCT is the base nearly every later game-search method builds on.]
-C. A network that copies MCTS (training before play)
-We let MCTS play against itself and save every position along the way. Each position is labeled with how MCTS spread its visits over the possible moves, the same kind of label AlphaGo Zero uses [Silver 2017]. The classifiers we used take one label per example, so we keep the move MCTS visited most. Before saving, the board gets flipped so it's always shown from the point of view of the player about to move, which lets one model play both sides.
-The board is described with 85 numbers: where each pawn is, which wall slots are filled, how many walls each player has left, and whose turn it is. The model picks from 57 possible moves (25 squares and 32 wall slots), and illegal moves are ignored when it plays. During a game the model looks at the board once and plays its top legal move, with no search.
-We tried two kinds of model on the same data. One is a multilayer perceptron (MLP), a small neural network with one hidden layer of 128 units. The other is a random forest, a group of decision trees that vote. Our milestone planned a single decision tree, but in early tests it played no better than random, so we used a forest. [Why it matters: copying search is the learning step in expert iteration and AlphaGo Zero.]
-D. MCTS guided by the network (a mix of both)
-This agent runs MCTS but asks the trained MLP how promising each move looks. That opinion is the move's prior. It chooses which move to explore with the PUCT rule from AlphaZero:
-score = $average result + c \times prior \times \sqrt{(parent visits)} / (1 + child visits)$
-Moves the network likes get explored earlier and more often. As a move collects visits, its real results take over. To keep the search from ignoring a good move the network rates at zero, 10\% of every prior is spread evenly over all legal moves. Results still come from random playouts. This agent spends compute both before play (training) and during play (search). [Why it matters: this is how AlphaGo Zero and AlphaZero play.]
-E. Measuring strength
-Every agent plays 100 games against a fixed opponent, the anchor: plain MCTS with 64 simulations per move. Each agent moves first in half the games. Its score (wins plus half of draws, out of 100) becomes an Elo rating relative to the anchor:
-$Elo = 400 \times log_{10}(score / (1 - score))$
-The anchor sits at 0. An agent at +100 wins about 64\% of its games against it, and one at $-$100 wins about 36\%.
+\subsection{Introduction to Quoridor and unit of compute cost}
+Quoridor is a two-player board game in which each player has a pawn and tries to reach the far side of the board. On each turn a player either moves their pawn one square or places a wall that blocks two squares' worth of movement, and a wall may never cut a player off completely from their goal. We use a $5\times5$ board with three walls per player, which keeps games short (about 34 moves on average) while still giving the walls a real role. Under random play the first player won 444 of 1,000 games and the second player won 536, so the second player has a small edge, and the remaining 20 games did not finish within the 300-move limit.
+
+We count every agent's compute in engine calls. An engine call is one computation of the position after a move, or one check that a wall still leaves both players a path to their goal. Every agent has to make these calls to reason about the game, and this count is agnostic to the computer hardware. Arithmetic inside the network does not show up in engine calls, so we count it separately in floating-point operations (FLOPs), which are the multiplications and additions the network performs, both while it is trained and each time it is asked for a move during play.
+
+\subsection{Random player baseline}
+The random player picks one of the legal moves with equal probability. It does no training and no search, so it sits in the corner of our grid where both budgets are zero. We use it as a floor that every other agent should be able to beat.
+
+\subsection{Monte Carlo Tree Search}\label{sec:mcts}
+Monte Carlo Tree Search (MCTS) builds a tree of possible future positions and runs a fixed number of simulations before each move \cite{browne2012survey}. Each simulation has four steps:
+\begin{enumerate}
+\item \textit{Select.} Starting from the current position, the search walks down the tree, and at each step it picks the move with the highest UCT score in (\ref{eq:uct}).
+\item \textit{Expand.} It adds one untried move to the tree.
+\item \textit{Simulate.} It plays random moves from the new position until the game ends.
+\item \textit{Backpropagate.} It records the result at every node on the path it took.
+\end{enumerate}
+For each legal move $a$ from the current position, the UCT score is
+\begin{equation}
+\mathrm{UCT}(a) = \frac{W(a)}{N(a)} + c\sqrt{\frac{\ln N}{N(a)}},
+\label{eq:uct}
+\end{equation}
+where $W(a)$ is the sum of the results of the simulations that tried $a$ (a win counts as 1 and a draw as $\tfrac{1}{2}$), $N(a)$ is the number of those simulations, $N$ is the number of simulations through the current position, and $c$ is the exploration constant, which sets how much the bonus counts compared with the average result. We use $c=1.4$, which is close to $\sqrt{2}$, the usual choice when results lie between 0 and 1. The first term favors moves that have won often, and the second gives a bonus to moves that have not been tried much \cite{kocsis2006bandit}. After the last simulation, the agent plays the move it visited most. MCTS needs no training, so it marks the zero-training end of our study. It matters because UCT is the base that nearly every later game-search method builds on, including the guided search described below.
+
+\subsection{Neural network trained to imitate MCTS}
+We let MCTS play against itself and saved every position along the way. Each position is labeled with how MCTS spread its visits over the possible moves, which is the same kind of label AlphaGo Zero uses \cite{silver2017mastering}. The classifiers we used take one label per example, so we keep the move MCTS visited most. Before a position is saved, the board is flipped so that it is always shown from the point of view of the player about to move, which lets one model play both sides.
+
+The board is described with 85 numbers that record where each pawn is, which wall slots are filled, how many walls each player has left, and whose turn it is. The model picks from 57 possible moves (25 squares and 32 wall slots), and any illegal move it suggests is ignored during play. During a game the model looks at the board once and plays its top legal move without any search.
+
+We tried two kinds of model on the same data. One is the MLP, with one hidden layer of 128 units, and the other is a random forest, which is a group of decision trees that vote on the move \cite{breiman2001random}. Our milestone planned a single decision tree, but in early tests it played no better than random, so we used a forest. This step matters because learning to copy search is the training step in both expert iteration and AlphaGo Zero \cite{anthony2017thinking,silver2017mastering}.
+
+\subsection{MCTS guided by the neural network}
+This agent runs MCTS but asks the trained MLP how promising each move looks. The MLP's probability for a move is called that move's prior, and the search picks which move to explore with the PUCT rule from AlphaZero \cite{silver2018general}:
+\begin{equation}
+\mathrm{PUCT}(a) = Q(a) + c\,P(a)\,\frac{\sqrt{N}}{1+N(a)},
+\label{eq:puct}
+\end{equation}
+where $Q(a)=W(a)/N(a)$ is the average result of move $a$ (taken as $\tfrac{1}{2}$ before $a$ has been tried), $P(a)$ is its prior, $N$ and $N(a)$ are the visit counts from (\ref{eq:uct}), and $c=1.5$. Moves the network likes get explored earlier and more often, and as a move collects visits its real results take over. So that the search cannot ignore a good move the network rates at zero, 10\% of every prior is spread evenly over all legal moves. Results still come from random playouts. This agent spends compute both before play, on training, and during play, on search. It matters because this is how AlphaGo Zero and AlphaZero choose their moves, with the network and the search working together \cite{silver2017mastering,silver2018general}.
+
+\subsection{Measuring playing strength with Elo}
+Every agent plays 100 games against a fixed opponent called the anchor, which is plain MCTS with 64 simulations per move. Each agent moves first in half of the games. Its score $s$ is its wins plus half its draws, divided by the number of games, and the score is converted to an Elo rating relative to the anchor \cite{elo1978rating}:
+\begin{equation}
+\mathrm{Elo} = 400\log_{10}\frac{s}{1-s}.
+\label{eq:elo}
+\end{equation}
+The anchor sits at 0. An agent rated $+100$ wins about 64\% of its games against the anchor, and one rated $-100$ wins about 36\%.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Results \& Analysis} \label{sec:results}
@@ -114,7 +137,7 @@ Because positions within a game are highly correlated, all splits were made at t
 
 \textit{Architecture and optimization.} The MLP has one hidden layer of 128 ReLU units and a 57-way softmax output. It was trained with cross-entropy loss and Adam \cite{kingma2015adam}, using a learning rate of $10^{-3}$ and a batch size of 200. Training stopped once validation accuracy had not improved for 10 epochs. The random forest uses 200 trees \cite{breiman2001random}. AlphaGo Zero, by comparison, trains a deep residual network on the full visit distribution plus a value target, using millions of self-play games \cite{silver2017mastering}. A much smaller model and a single move label were chosen here so the full grid could run on commodity hardware. The guided search uses PUCT with $c=1.5$ and mixes 10\% uniform probability into each prior. 
 
-\textit{Evaluation.} Each grid cell plays 100 games against the anchor (plain MCTS, 64 simulations), moving first in half of them. No draws occurred. A score $s$ is converted to Elo by $400\log_{10}\!\big(s/(1-s)\big)$. Its standard error is the larger of the binomial error and the standard error across the three training seeds. As a consistency check, plain MCTS-64 scored $+21\pm35$ against the anchor, consistent with zero. Plain and guided MCTS cost similar amounts per simulation (4,562 and 4,712--5,391 engine calls per move at 64 simulations). Simulations per move is therefore a fair measure of search effort for both.
+\textit{Evaluation.} Each grid cell plays 100 games against the anchor (plain MCTS, 64 simulations), moving first in half of them. No draws occurred. Scores are converted to Elo with (\ref{eq:elo}). Its standard error is the larger of the binomial error and the standard error across the three training seeds. As a consistency check, plain MCTS-64 scored $+21\pm35$ against the anchor, consistent with zero. Plain and guided MCTS cost similar amounts per simulation (4,562 and 4,712--5,391 engine calls per move at 64 simulations). Simulations per move is therefore a fair measure of search effort for both.
 
 \begin{table}[t]
 \caption{Hyperparameter selection and imitation accuracy. Candidate values were $\alpha\in\{10^{-4},\dots,1\}$ and depth $\in\{5,10,20,\text{unlimited}\}$. The test set was evaluated once.}
@@ -202,7 +225,7 @@ The required search decreases from about 57 simulations without training to 21 a
 The rate observed here depends strongly on the interval measured. Between 1,500 and 4,500 positions, the only interval with both endpoints inside the grid, it is about $3.9\times$ less search per tenfold increase in training, with a 68\% interval of 2--9$\times$. Between 1,500 and 13,500 positions it is at least $25\times$, because the curve reaches the single-simulation floor. The data therefore cannot determine whether the rate for Quoridor is above or below $15\times$. They do show that it is substantial: an order of magnitude more training removed at least an order of magnitude of search. Unlike the linear log--log relationship reported by Jones, this curve is irregular. The difference is plausibly due to the smaller network, single-round imitation instead of iterated self-play, and the use of random rollouts instead of a learned value function.
 
 \subsection{Cost of Training}
-Generating 13,500 labeled positions required 99 million engine calls. Untrained MCTS of equal strength uses about 4,060 engine calls per move, compared with 32 for the trained network. The training cost is therefore recovered after approximately 24,700 moves, or roughly 1,400 games. Training is worthwhile only for agents that will play many games.
+Generating 13,500 labeled positions required 99 million engine calls. Training the 13,500-position network also took about $1.1\times10^{11}$ FLOPs, and playing with it costs about 37,000 FLOPs per move without search and about $1.8\times10^{6}$ per move when it guides MCTS at 64 simulations.Untrained MCTS of equal strength uses about 4,060 engine calls per move, compared with 32 for the trained network. The training cost is therefore recovered after approximately 24,700 moves, or roughly 1,400 games. Training is worthwhile only for agents that will play many games.
 
 \subsection{Limitations} \label{sec:limits}
 \textit{Problem scale.} The $5\times5$, three-wall variant is far simpler than standard Quoridor ($9\times9$, ten walls), and compute requirements grow rapidly with board size \cite{jones2021scaling}.
