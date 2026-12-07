@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex SYDE 522 Final Report - Group 21"] 1796680973.98162 "SYDE 522 Final Report - Group 21.aux" "SYDE 522 Final Report - Group 21.bbl" "SYDE 522 Final Report - Group 21" 1796680975.25567 0
-  "./references.bib" 1796660178.37793 5649 a78e21c3dd6230c9b8b8f539415dca8a ""
+["bibtex SYDE 522 Final Report - Group 21"] 1796682390.61917 "SYDE 522 Final Report - Group 21.aux" "SYDE 522 Final Report - Group 21.bbl" "SYDE 522 Final Report - Group 21" 1796682391.83156 0
+  "./references.bib" 1796682386.89932 6719 7c55090c0ff2069d54b9a3b244d318a0 ""
   "/usr/share/texmf-dist/bibtex/bst/ieeetran/IEEEtran.bst" 1775415801 57748 7c8250ecf02814ce6ddc0cdbb63df1dd ""
-  "SYDE 522 Final Report - Group 21.aux" 1796680974.86504 6351 e78e7a4c1328eaea6d563d7cc3ec3942 "pdflatex"
+  "SYDE 522 Final Report - Group 21.aux" 1796682391.48461 6648 d5dfe7f31fe8bf7642d8f86c6ea36a34 "pdflatex"
   (generated)
   "SYDE 522 Final Report - Group 21.bbl"
   "SYDE 522 Final Report - Group 21.blg"
   (rewritten before read)
-["pdflatex"] 1796680974.10613 "SYDE 522 Final Report - Group 21.tex" "SYDE 522 Final Report - Group 21.pdf" "SYDE 522 Final Report - Group 21" 1796680975.25609 0
+["pdflatex"] 1796682390.7333 "SYDE 522 Final Report - Group 21.tex" "SYDE 522 Final Report - Group 21.pdf" "SYDE 522 Final Report - Group 21" 1796682391.83197 0
   "/usr/share/texmf-dist/fonts/enc/dvips/base/8r.enc" 1775415801 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/share/texmf-dist/fonts/tfm/adobe/courier/pcrr7t.tfm" 1775415801 960 379cc0019370a9e0208a0a3f949f847a ""
   "/usr/share/texmf-dist/fonts/tfm/adobe/courier/pcrr8r.tfm" 1775415801 1292 bd42be2f344128bff6d35d98474adfe3 ""
@@ -91,9 +91,9 @@
   "/usr/share/texmf-dist/web2c/texmf.cnf" 1775415801 43569 fd570f2fa160877d211e859f687312ba ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1796506754 5381098 9f966685d344a3d34adbc94f52661a01 ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1796506733 2378837 7ea662a75e7a277be961128728e4294f ""
-  "SYDE 522 Final Report - Group 21.aux" 1796680974.86504 6351 e78e7a4c1328eaea6d563d7cc3ec3942 "pdflatex"
-  "SYDE 522 Final Report - Group 21.bbl" 1796680974.09618 4518 1577712533889270b4ac2497e66719b6 "bibtex SYDE 522 Final Report - Group 21"
-  "SYDE 522 Final Report - Group 21.tex" 1796680971.38644 38712 b5dbed8e09c4e43d1f90b0c277639db6 ""
+  "SYDE 522 Final Report - Group 21.aux" 1796682391.48461 6648 d5dfe7f31fe8bf7642d8f86c6ea36a34 "pdflatex"
+  "SYDE 522 Final Report - Group 21.bbl" 1796682390.72461 5249 0cd8e7f66e4a511a69956c22d5d3cdc9 "bibtex SYDE 522 Final Report - Group 21"
+  "SYDE 522 Final Report - Group 21.tex" 1796682386.89851 36525 ccd1c1dcdccc952b9a4dfc618bd0e0a9 ""
   "fig_elo_grid.pdf" 1796660178.37793 18751 1082770a08749268f793a1738b25005d ""
   "fig_tradeoff.pdf" 1796660178.37793 22376 2a3d70de57a2f5fb0b493d790a274704 ""
   (generated)

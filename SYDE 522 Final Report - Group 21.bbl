@@ -95,6 +95,25 @@ C.~D. Rosin, ``Multi-armed bandits with episode context,'' \emph{Annals of
   Mathematics and Artificial Intelligence}, vol.~61, no.~3, pp. 203--230, Mar.
   2011.
 
+\bibitem{hestness2017deep}
+J.~Hestness, S.~Narang, N.~Ardalani, G.~Diamos, H.~Jun, H.~Kianinejad, M.~M.~A.
+  Patwary, Y.~Yang, and Y.~Zhou, ``Deep learning scaling is predictable,
+  empirically,'' \emph{arXiv preprint arXiv:1712.00409}, 2017.
+
+\bibitem{kaplan2020scaling}
+J.~Kaplan, S.~McCandlish, T.~Henighan, T.~B. Brown, B.~Chess, R.~Child,
+  S.~Gray, A.~Radford, J.~Wu, and D.~Amodei, ``Scaling laws for neural language
+  models,'' \emph{arXiv preprint arXiv:2001.08361}, 2020.
+
+\bibitem{snell2025scaling}
+C.~Snell, J.~Lee, K.~Xu, and A.~Kumar, ``Scaling {LLM} test-time compute
+  optimally can be more effective than scaling parameters for reasoning,'' in
+  \emph{International Conference on Learning Representations}, 2025.
+
+\bibitem{kingma2015adam}
+D.~P. Kingma and J.~Ba, ``Adam: A method for stochastic optimization,'' in
+  \emph{International Conference on Learning Representations (ICLR)}, 2015.
+
 \bibitem{breiman2001random}
 L.~Breiman, ``Random forests,'' \emph{Machine Learning}, vol.~45, no.~1, pp.
   5--32, 2001.
@@ -102,9 +121,5 @@ L.~Breiman, ``Random forests,'' \emph{Machine Learning}, vol.~45, no.~1, pp.
 \bibitem{elo1978rating}
 A.~E. Elo, \emph{The Rating of Chessplayers, Past and Present}.\hskip 1em plus
   0.5em minus 0.4em\relax New York: Arco, 1978.
-
-\bibitem{kingma2015adam}
-D.~P. Kingma and J.~Ba, ``Adam: A method for stochastic optimization,'' in
-  \emph{International Conference on Learning Representations (ICLR)}, 2015.
 
 \end{thebibliography}

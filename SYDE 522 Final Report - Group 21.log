@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.12.5)  7 DEC 2026 17:02
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.12.5)  7 DEC 2026 17:26
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -370,8 +370,8 @@ File: fig_tradeoff.pdf Graphic file (type pdf)
 <use fig_tradeoff.pdf>
 Package pdftex.def Info: fig_tradeoff.pdf  used on input line 222.
 (pdftex.def)             Requested size: 252.0pt x 172.80444pt.
- [5 <./fig_elo_grid.pdf> <./fig_tradeoff.pdf>] [6] (./SYDE 522 Final Report - G
-roup 21.bbl)
+ [5 <./fig_elo_grid.pdf> <./fig_tradeoff.pdf>] (./SYDE 522 Final Report - Group
+ 21.bbl [6])
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -383,20 +383,22 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
-[7] (./SYDE 522 Final Report - Group 21.aux)
+[7
+
+] (./SYDE 522 Final Report - Group 21.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 4457 strings out of 469472
- 69102 string characters out of 5469746
- 487418 words of memory out of 5000000
- 33064 multiletter control sequences out of 15000+600000
+ 4460 strings out of 469472
+ 69157 string characters out of 5469746
+ 488690 words of memory out of 5000000
+ 33067 multiletter control sequences out of 15000+600000
  665769 words of font info for 114 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
- 57i,10n,65p,1396b,382s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,10n,65p,1605b,382s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/
 texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texmf-dist/fon
 ts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texmf-dist/fonts/type1/public
@@ -410,7 +412,7 @@ cmsy7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr
 ts/type1/urw/times/utmb8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmb
 i8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/tex
 mf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on "SYDE 522 Final Report - Group 21.pdf" (7 pages, 246102 bytes
+Output written on "SYDE 522 Final Report - Group 21.pdf" (7 pages, 244781 bytes
 ).
 PDF statistics:
  154 PDF objects out of 1000 (max. 8388607)
