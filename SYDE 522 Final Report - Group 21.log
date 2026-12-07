@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.12.5)  7 DEC 2026 17:26
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.12.5)  7 DEC 2026 17:39
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -359,12 +359,13 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 84.
 
 (/usr/share/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-) [3] [4]
-<fig_elo_grid.pdf, id=31, 252.945pt x 180.675pt>
+) [3]
+<fig_elo_grid.pdf, id=22, 252.945pt x 180.675pt>
 File: fig_elo_grid.pdf Graphic file (type pdf)
 <use fig_elo_grid.pdf>
 Package pdftex.def Info: fig_elo_grid.pdf  used on input line 186.
 (pdftex.def)             Requested size: 252.0pt x 180.00462pt.
+ [4]
 <fig_tradeoff.pdf, id=32, 252.945pt x 173.448pt>
 File: fig_tradeoff.pdf Graphic file (type pdf)
 <use fig_tradeoff.pdf>
@@ -394,7 +395,7 @@ L3 programming layer <2026-01-19>
 Here is how much of TeX's memory you used:
  4460 strings out of 469472
  69157 string characters out of 5469746
- 488690 words of memory out of 5000000
+ 490954 words of memory out of 5000000
  33067 multiletter control sequences out of 15000+600000
  665769 words of font info for 114 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
@@ -412,7 +413,7 @@ cmsy7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr
 ts/type1/urw/times/utmb8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmb
 i8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/tex
 mf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on "SYDE 522 Final Report - Group 21.pdf" (7 pages, 244781 bytes
+Output written on "SYDE 522 Final Report - Group 21.pdf" (7 pages, 244541 bytes
 ).
 PDF statistics:
  154 PDF objects out of 1000 (max. 8388607)
