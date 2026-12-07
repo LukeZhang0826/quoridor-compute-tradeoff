@@ -53,26 +53,26 @@ This project investigates whether a similar relationship can be observed in a di
 The rest of this paper is organized as follows. Section II reviews the background research done for this problem, which covers learning from searching, search itself, describing the relationship between compute and performance, as well as briefly going over the models used in this project. Section III describes the methodology used in this project, including the game used in experiments, and the use of Monte Carlo Tree Search (MCTS) in different capacities to investigate search during play, training before play, and a mix of both. Section IV presents the experimental results, and presents an analysis of the obtained numerical results. Finally, Section V concludes the paper with a summary of the findings by answering the questions of "What is the best approach?", "Is the problem solved?", and "What future work is there that can be done to take further steps towards solving the problem if not?".
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Background - Q \& R}\label{sec:background}
+\section{Background}\label{sec:background}
 
-\subsection{Searching during play}
+\subsection{Monte Carlo Tree Search and UCT}
 Game-playing programs have long used lookahead search: from the current position, they consider legal actions, estimate the resulting positions, and choose a move based on the anticipated outcomes. In large games, however, the number of possible continuations grows rapidly with search depth. Monte Carlo methods address this difficulty by sampling possible futures rather than exhaustively evaluating every branch. Monte Carlo Tree Search (MCTS) repeatedly selects a promising path, expands the tree, estimates its outcome with a simulation, and propagates the result back through the visited nodes.
 
 A key step in advancing searching and tree algorithms was the discovery and implementation of Upper Confidence bounds applied to Trees (UCT), a subset of MCTS which applies upper-confidence-bound ideas from multi-armed bandits to choose which child of the search tree to explore. Its selection rule balances moves with high observed value against moves that have received relatively few simulations. This gives search a principled way to allocate a fixed simulation budget, while remaining compatible with domains where an accurate hand-designed evaluation function is difficult to build \cite{kocsis2006bandit}. Later work developed many variants and applications of MCTS, including changes to selection, expansion, and backup. Browne et al. surveys this family of methods and its strengths and limitations \cite{browne2012survey}. Additionally, there has been much research done towards optimizing the search-budget allocation, including Li et. al doing a study on how to distribute a limited computation budget within MCTS \cite{li2020optimal}.
 
 However, it is worth noting that the generality of MCTS does not guarantee strong play in every game. In Quoridor, the game used in this experiment, legal wall placement and the requirement that both players retain a route to their goals create game-specific strategic and computational challenges. Respall et al. report that plain MCTS plays Quoridor poorly on its own and improves once it is given game-specific knowledge \cite{respall2018quoridor}. This motivates the baseline of pure MCTS used in the study described in this report, and its investigation of whether a learned move policy can help search spend a limited simulation budget more effectively.
 
-\subsection{Learning from search}
+\subsection{Training networks from search results}
 Another purpose of search algorithms in the context of game playing would be as a source of supervision. The move choices or visit counts dictated by the search provide labels from which a model can learn a policy that generalizes across positions. This creates a useful division of work. Search spends more compute power to make a decision in a particular position, and a trained model invests a large portion of compute power upfront to compress recurring patterns from many such decisions. This can produce a move quickly on a new position. Related to this, Gelly and Silver explored combining learned knowledge with UCT, using prior knowledge to guide online search \cite{gelly2007combining}. Additionally, Guo et al. showed that policies trained from offline MCTS planning can support fast action selection in Atari games \cite{guo2014deep}.
 
 An algorithm that improves upon and develops this idea is the Expert Iteration (ExIt) algorithm, which implements the idea into a feedback loop, wherein a search procedure generates improved decisions, a learner generalizes them, and the learned policy then guides subsequent search \cite{anthony2017thinking}. AlphaGo and AlphaZero demonstrate powerful versions of practical implementations of this pattern, using neural networks to guide tree search and using search outcomes to train the networks \cite{silver2017mastering}\cite{silver2016mastering}\cite{silver2018general}. In particular, the Predictor + UCT (PUCT) selection rule in AlphaZero uses policy probabilities as priors, directing early simulations toward moves the network considers promising. A precursor to this approach is implemented in the bandit formulation by Rosin \cite{rosin2011bandits}.
 
 In our project, MCTS played against itself to make labeled positions, and we trained a multilayer perceptron (MLP), a small neural network, on them to predict the move MCTS visited the most. The guided agent then used that MLP to decide which moves to look at first. We never retrained the MLP on the guided agent's own games, though, while ExIt and AlphaZero keep retraining their networks on their search results over many rounds. So our results only show what one round of training can do, and the trade-off could look quite different in those systems.
 
-\subsection{How performance grows with compute}
+\subsection{Scaling laws for training and search compute}
 [The scaling story.]
 Research on scaling laws found that model performance improves in a predictable way as data and compute grow (suggested: Hestness et al. 2017, "Deep Learning Scaling is Predictable, Empirically"; Kaplan et al. 2020, "Scaling Laws for Neural Language Models"). Jones [Jones 2021] brought this to board games and measured the trade between training compute and search compute. Recent work on language models asks the same question about spending compute at answer time (suggested: Snell et al. 2024, "Scaling LLM Test-Time Compute Optimally Can Be More Effective Than Scaling Model Parameters").
-\subsection{Models used in this study}
+\subsection{Models and rating system used in this study}
 [Short. The MLP trained with Adam (suggested: Kingma and Ba, ICLR 2015), random forests (suggested: Breiman 2001, "Random Forests"), and the Elo rating system (suggested: Elo 1978, "The Rating of Chessplayers, Past and Present").]
 Replace milestone reference [4] (the HExIt GitHub repo). It's a website, and websites get penalized.
 
@@ -106,15 +106,15 @@ We let MCTS play against itself and saved every position along the way. Each pos
 
 The board is described with 85 numbers that record where each pawn is, which wall slots are filled, how many walls each player has left, and whose turn it is. The model picks from 57 possible moves (25 squares and 32 wall slots), and any illegal move it suggests is ignored during play. During a game the model looks at the board once and plays its top legal move without any search.
 
-We tried two kinds of model on the same data. One is the MLP, with one hidden layer of 128 units, and the other is a random forest, which is a group of decision trees that vote on the move \cite{breiman2001random}. Our milestone planned a single decision tree, but in early tests it played no better than random, so we used a forest. This step matters because learning to copy search is the training step in both expert iteration and AlphaGo Zero \cite{anthony2017thinking,silver2017mastering}.
+We tried two kinds of model on the same data. One is the MLP, with one hidden layer of 128 units, and the other is a random forest, which is a group of decision trees that vote on the move \cite{breiman2001random}. Our milestone planned a single decision tree, but in early tests it played no better than random, so we used a forest. This matters because expert iteration and AlphaGo Zero train their networks the same way, by teaching them to predict the moves their tree search chose \cite{anthony2017thinking,silver2017mastering}.
 
 \subsection{MCTS guided by the neural network}
-This agent runs MCTS but asks the trained MLP how promising each move looks. The MLP's probability for a move is called that move's prior, and the search picks which move to explore with the PUCT rule from AlphaZero \cite{silver2018general}:
+This agent runs MCTS but asks the trained MLP how promising each move looks. The MLP's probability for a move is called the prior for that move, and the search picks which move to explore with the PUCT rule from AlphaZero \cite{silver2018general}:
 \begin{equation}
 \mathrm{PUCT}(a) = Q(a) + c\,P(a)\,\frac{\sqrt{N}}{1+N(a)},
 \label{eq:puct}
 \end{equation}
-where $Q(a)=W(a)/N(a)$ is the average result of move $a$ (taken as $\tfrac{1}{2}$ before $a$ has been tried), $P(a)$ is its prior, $N$ and $N(a)$ are the visit counts from (\ref{eq:uct}), and $c=1.5$. Moves the network likes get explored earlier and more often, and as a move collects visits its real results take over. So that the search cannot ignore a good move the network rates at zero, 10\% of every prior is spread evenly over all legal moves. Results still come from random playouts. This agent spends compute both before play, on training, and during play, on search. It matters because this is how AlphaGo Zero and AlphaZero choose their moves, with the network and the search working together \cite{silver2017mastering,silver2018general}.
+where $Q(a)=W(a)/N(a)$ is the average result of move $a$ (taken as $\tfrac{1}{2}$ before $a$ has been tried), $P(a)$ is the prior for $a$, $N$ and $N(a)$ are the visit counts from (\ref{eq:uct}), and $c=1.5$. To get $P(a)$, the MLP's output probabilities are restricted to the legal moves and rescaled to sum to 1, which gives $p(a)$, and then mixed with an even spread as $P(a) = 0.9\,p(a) + 0.1/L$, where $L$ is the number of legal moves. $P(a)$ is therefore the network's estimate of how likely MCTS would be to choose $a$, and the even share keeps the search from ignoring a good move the network rates at zero. Moves the network likes get explored earlier and more often, and as a move collects visits its real results take over. Results still come from random playouts. This agent spends compute both before play, on training, and during play, on search. It matters because this is how AlphaGo Zero and AlphaZero choose their moves, with the network and the search working together \cite{silver2017mastering,silver2018general}.
 
 \subsection{Measuring playing strength with Elo}
 Every agent plays 100 games against a fixed opponent called the anchor, which is plain MCTS with 64 simulations per move. Each agent moves first in half of the games. Its score $s$ is its wins plus half its draws, divided by the number of games, and the score is converted to an Elo rating relative to the anchor \cite{elo1978rating}:
@@ -128,19 +128,19 @@ The anchor sits at 0. An agent rated $+100$ wins about 64\% of its games against
 \section{Results \& Analysis} \label{sec:results}
 
 \subsection{Dataset}
-No standard dataset exists for this task, so training data were generated by self-play. Plain MCTS with 100 simulations per move played 540 games against itself, producing 18,476 labeled positions. To increase diversity, each move was sampled in proportion to its visit count. Each position uses the 85-dimensional encoding from Section~\ref{sec:method} and is labeled with its most-visited move, one of 57 classes. Labeling cost approximately 7,365 engine calls per position.
+No standard dataset exists for this task, so we built our own by having MCTS play itself. Plain MCTS with 100 simulations per move played 540 games against itself and left behind 18,476 labeled positions. Each move in those games was drawn at random in proportion to its visit count, which kept the games from repeating one another. Each position is stored with the 85-number encoding from Section~\ref{sec:method} and labeled with the move MCTS visited most, one of 57 possible classes. These labels were expensive, costing about 7,365 engine calls per position.
 
-Because positions within a game are highly correlated, all splits were made at the game level. Twenty percent of the games (3,757 positions) were held out as a test set and used once, for final evaluation. The remaining 14,719 positions (432 games) formed the training set. Each training budget uses the first $n$ training positions in game order, so smaller sets are nested within larger ones. The 500-position budget, for example, corresponds to only about 15 games.
+Positions from the same game are near-copies of one another, so we split the data by whole games to keep any one game from landing in both the training set and the test set. We held out 20\% of the games (3,757 positions) as a test set, which we used for the final evaluation. The other 432 games (14,719 positions) formed the training set. To build each training budget, we took the first $n$ positions of the training set in the order the games were played. This means each larger training set includes all of the positions in the smaller ones. A game has about 34 positions, so the 500-position budget covers only about 15 games.
 
 \subsection{Experimental Details}
-\textit{Hyperparameter tuning.} Each model's principal hyperparameter was selected by 5-fold cross-validation (CV) grouped by game. For the MLP this was the L2 coefficient $\alpha$, and for the random forest it was the maximum depth. The selection metric was top-1 accuracy, the fraction of positions where the model's top move matches the most-visited MCTS move (Table~\ref{tab:tuning}).
+\textit{Hyperparameter tuning.} We tuned one hyperparameter per model with 5-fold cross-validation (CV) and kept every position from a game inside the same fold. For the MLP this was the L2 penalty $\alpha$, which shrinks the network's weights to limit overfitting, and for the random forest it was the maximum tree depth. We kept the value with the best top-1 accuracy, which is the fraction of positions where the model's top move matches the most-visited MCTS move (Table~\ref{tab:tuning}).
 
-\textit{Architecture and optimization.} The MLP has one hidden layer of 128 ReLU units and a 57-way softmax output. It was trained with cross-entropy loss and Adam \cite{kingma2015adam}, using a learning rate of $10^{-3}$ and a batch size of 200. Training stopped once validation accuracy had not improved for 10 epochs. The random forest uses 200 trees \cite{breiman2001random}. AlphaGo Zero, by comparison, trains a deep residual network on the full visit distribution plus a value target, using millions of self-play games \cite{silver2017mastering}. A much smaller model and a single move label were chosen here so the full grid could run on commodity hardware. The guided search uses PUCT with $c=1.5$ and mixes 10\% uniform probability into each prior. 
+\textit{Architecture and optimization.} The MLP has one hidden layer of 128 ReLU units and a softmax output over the 57 moves. We trained it with cross-entropy loss and the Adam optimizer \cite{kingma2015adam}, using a learning rate of $10^{-3}$ and a batch size of 200, and stopped once validation accuracy had not improved for 10 epochs. The random forest uses 200 trees \cite{breiman2001random}. AlphaGo Zero, by contrast, trains a deep residual network on the full visit distribution and a value target, using millions of self-play games \cite{silver2017mastering}. We deliberately kept our model small and trained it on a single move label, so that all 52 runs of the grid could finish on ordinary hardware. The guided search uses PUCT with $c=1.5$ and the 10\% even mix described in Section~\ref{sec:method}.
 
-\textit{Evaluation.} Each grid cell plays 100 games against the anchor (plain MCTS, 64 simulations), moving first in half of them. No draws occurred. Scores are converted to Elo with (\ref{eq:elo}). Its standard error is the larger of the binomial error and the standard error across the three training seeds. As a consistency check, plain MCTS-64 scored $+21\pm35$ against the anchor, consistent with zero. Plain and guided MCTS cost similar amounts per simulation (4,562 and 4,712--5,391 engine calls per move at 64 simulations). Simulations per move is therefore a fair measure of search effort for both.
+\textit{Evaluation.} Every cell of the grid plays 100 games against the anchor and moves first in half of them, and not a single game ended in a draw. We convert scores to Elo with (\ref{eq:elo}). The standard error of each rating is the larger of two numbers, the binomial error from the 100 games and the spread across the three training seeds. As a sanity check, we played plain MCTS-64 against the anchor, which is the same agent, and it scored $+21\pm35$, comfortably consistent with zero. We compare agents by simulations per move, which is only fair if a simulation costs about the same for plain and guided MCTS. At 64 simulations, plain MCTS used 4,562 engine calls per move and guided MCTS used 4,712 to 5,391, at most about 18\% more, so a simulation is a fair unit of search for both agents.
 
 \begin{table}[t]
-\caption{Hyperparameter selection and imitation accuracy. Candidate values were $\alpha\in\{10^{-4},\dots,1\}$ and depth $\in\{5,10,20,\text{unlimited}\}$. The test set was evaluated once.}
+\caption{Hyperparameter Selection and Imitation Accuracy}
 \label{tab:tuning}
 \centering
 \begin{tabular}{@{}lccc@{}}
@@ -152,15 +152,16 @@ Random forest & depth $=20$ & 0.504 & 0.510 \\
 Majority class & -- & -- & 0.097 \\
 \bottomrule
 \end{tabular}
+\par\vspace{4pt}\parbox{\columnwidth}{\footnotesize Each model's setting was chosen by cross-validation, with $\alpha$ drawn from $\{10^{-4},\dots,1\}$ and depth from $\{5,10,20,\text{unlimited}\}$. Accuracy is the fraction of positions where the model picks the same move as MCTS.}
 \end{table}
 
 \subsection{Imitation Accuracy and Playing Strength}
-Both models predict the MCTS move about five times more often than the majority-class baseline (Table~\ref{tab:tuning}). CV and test accuracies agree to within 0.01, indicating no leakage between splits. MLP accuracy was nearly constant for $\alpha$ between $10^{-4}$ and $10^{-2}$ and declined only under strong regularization (0.373 at $\alpha=1$). The models therefore appear limited by capacity and data rather than by overfitting. Accuracy is also bounded by label noise. With 100 simulations spread over up to 35 legal moves, the most-visited move is often a near tie. For reference, the supervised policy network of AlphaGo achieved 57\% accuracy in predicting expert Go moves, using 13 layers and 30 million training positions \cite{silver2016mastering}. The accuracy obtained here is lower, but it was achieved with a single hidden layer and approximately 2,000 times fewer training positions. The two results are not directly comparable, however, since AlphaGo selects among up to 361 moves using expert labels, whereas the labels used here are derived from a noisy 100-simulation search over 57 moves.
+Both models pick the same move as MCTS about five times as often as the majority-class baseline, which always guesses the most common move (Table~\ref{tab:tuning}). CV and test accuracy agree to within 0.01, a sign that no information leaked between the splits. MLP accuracy hardly moved as $\alpha$ went from $10^{-4}$ to $10^{-2}$ and fell only under heavy regularization (0.373 at $\alpha=1$), which points to model size and the amount of data as the real limits on accuracy. Noise in the labels puts a ceiling on accuracy too, because when 100 simulations are spread over as many as 35 legal moves, the most-visited move often barely edges out its closest rival. For a sense of scale, AlphaGo's supervised policy network predicted expert Go moves with 57\% accuracy, but it needed 13 layers and 30 million training positions to get there \cite{silver2016mastering}. Our accuracy is lower, and it comes from a network with a single hidden layer and roughly 2,000 times less data. The two accuracies are still not directly comparable, since AlphaGo chooses among up to 361 moves using expert labels, and our labels come from a noisy 100-simulation search over 57 moves.
 
-Higher imitation accuracy did not reliably mean stronger play. Trained on all 14,719 positions and played without search, the random forest scored 0.70 against the anchor and the MLP scored 0.42. However, the three 13,500-position MLPs in the main grid scored 0.54--0.71. With one run of each model, the results do not establish that the forest is stronger.
+A better copy of MCTS did not reliably make a stronger player. Trained on all 14,719 positions and played with no search, the random forest scored 0.70 against the anchor, while the MLP managed only 0.42. Yet the three 13,500-position MLPs in the main grid scored anywhere from 0.54 to 0.71, so with a single run of each model we cannot say the forest is truly stronger.
 
 \begin{table}[t]
-\caption{Elo relative to the anchor (MCTS-64 $=0$). Rows give training positions. Columns give simulations per move (1 = MLP without search, or a random player when untrained). Uncertainties are one standard error, including seed variance.}
+\caption{Elo for Each Training and Search Budget}
 \label{tab:grid}
 \centering
 \setlength{\tabcolsep}{4pt}
@@ -175,28 +176,29 @@ Train pos. & 1 & 8 & 64 & 512 \\
 13,500 & $+100\pm39$  & $+92\pm22$  & $+213\pm24$ & $+489\pm43$ \\
 \bottomrule
 \end{tabular}
+\par\vspace{4pt}\parbox{\columnwidth}{\footnotesize Each cell gives an agent's Elo relative to the anchor, which is plain MCTS at 64 simulations. Rows are training positions and columns are simulations per move, where one simulation means the MLP plays alone, or the random player plays when there is no training. Each error is one standard error and includes the spread across training seeds.}
 \end{table}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig_elo_grid.pdf}
-\caption{Elo as a function of search budget for each training budget. The dashed gray line is the untrained agent, and the dotted line marks the anchor. Training has the greatest effect at low search budgets.}
+\caption{Elo rises with search budget for every training budget. The dashed gray line is the untrained agent, the dotted line marks the anchor, and training has its largest effect at low search budgets.}
 \label{fig:grid}
 \end{figure}
 
 \subsection{Training $\times$ Search Grid}
-Each nonzero training budget was trained with three seeds, giving 52 runs and 5,200 games (Table~\ref{tab:grid}, Fig.~\ref{fig:grid}). From 1,500 positions upward, Elo increases with both training and search. The benefit of training diminishes as search grows: relative to the untrained agent, the 13,500-position network adds 438 Elo at 8 simulations, 192 at 64, and 174 at 512.
+Each nonzero training budget was trained with three seeds, for a total of 52 runs and 5,200 games (Table~\ref{tab:grid}, Fig.~\ref{fig:grid}). From 1,500 positions upward, every step up in training or in search buys more Elo. Training pays off most when search is scarce, and its value fades as search grows. Compared with the untrained agent, the 13,500-position network adds 438 Elo at 8 simulations, but only 192 at 64 and 174 at 512.
 
-\textit{Training can substitute for search.} Without any search, the 13,500-position MLP achieved $+100\pm39$ Elo. It outperformed the anchor while using about 140 times fewer engine calls per move (32 versus 4,562).
+With no search at all, the 13,500-position MLP reached $+100\pm39$ Elo, which shows that training can stand in for search. It beat the anchor while spending about 140 times fewer engine calls per move, 32 against the anchor's 4,562.
 
-\textit{Small search budgets add little to a strong policy.} Going from 1 to 8 simulations changed the 13,500- and 4,500-position agents by $-8$ and $+16$ Elo, both within noise. With only eight random rollouts, rollout variance can override the network's preferred move.
+Raising the search from 1 to 8 simulations barely helped the strong networks, moving the 13,500- and 4,500-position agents by only $-8$ and $+16$ Elo, both within the noise. Eight random rollouts are noisy enough to drown out the move the network would have picked on its own.
 
-\textit{Insufficient training provides no benefit.} The 500-position MLP lost every game without search. As a guide for MCTS, it slightly degraded play at 64 simulations ($-42$ versus $+21$ Elo). Trained on only about 15 games, its priors are likely dominated by noise.
+The 500-position MLP shows that too little training does not help, since without search it won only about 2\% of its games, no better than the random player. Used as a guide for MCTS, the 500-position MLP actually made play slightly worse at 64 simulations ($-42$ Elo, compared with $+21$ for unguided MCTS). Having seen only about 15 games, the 500-position MLP most likely hands the search priors that are mostly noise.
 
-At 512 simulations all agents win 86--94\% of games, where Elo is poorly resolved. Differences in that column should be interpreted with caution.
+At 512 simulations every agent wins 86--94\% of its games against the anchor. At that level the anchor is too weak to tell the agents apart, so differences in the 512-simulation column should be read with caution.
 
 \begin{table}[t]
-\caption{Search required to match the anchor (Elo $=0$), obtained by log-scale interpolation of Table~\ref{tab:grid}. The 68\% intervals were obtained by resampling each cell within its standard error. Training cost is the number of engine calls used to generate the data.}
+\caption{Search Needed to Match the Anchor}
 \label{tab:tradeoff}
 \centering
 \begin{tabular}{@{}rrrc@{}}
@@ -210,31 +212,32 @@ Train pos. & Train cost (calls) & Sims required & 68\% interval \\
 13,500 & $9.9\times10^{7}$ & $\le 1$ & -- \\
 \bottomrule
 \end{tabular}
+\par\vspace{4pt}\parbox{\columnwidth}{\footnotesize Simulations per move needed to match the anchor are interpolated on a log scale from Table~\ref{tab:grid}. The 68\% intervals come from resampling each cell within its standard error, and training cost is the number of engine calls used to generate the data.}
 \end{table}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig_tradeoff.pdf}
-\caption{Simulations per move required to match the anchor versus training compute, on log--log axes. The 13,500-position point is an upper bound. The dash-dot line shows the slope reported for Hex \cite{jones2021scaling}.}
+\caption{The search needed to match the anchor falls as training compute grows, shown here on log--log axes. The 13,500-position point is an upper bound, and the dash-dot line shows the slope Jones reported for Hex \cite{jones2021scaling}.}
 \label{fig:tradeoff}
 \end{figure}
 
 \subsection{Exchange Rate Between Training and Search}
-The required search decreases from about 57 simulations without training to 21 at 1,500 positions, 11 at 4,500, and at most 1 at 13,500 (Table~\ref{tab:tradeoff}, Fig.~\ref{fig:tradeoff}). On $9\times9$ Hex, over the same range of 1 to 512 search nodes, Jones found that each tenfold increase in training compute eliminated about fifteenfold of search \cite{jones2021scaling}.
+Training steadily drives down the search needed to match the anchor, from about 57 simulations with no training to 21 at 1,500 positions, 11 at 4,500, and at most 1 at 13,500 (Table~\ref{tab:tradeoff}, Fig.~\ref{fig:tradeoff}). On $9\times9$ Hex, over the same range of 1 to 512 search nodes, Jones found that every tenfold increase in training compute cut the needed search about fifteenfold \cite{jones2021scaling}.
 
-The rate observed here depends strongly on the interval measured. Between 1,500 and 4,500 positions, the only interval with both endpoints inside the grid, it is about $3.9\times$ less search per tenfold increase in training, with a 68\% interval of 2--9$\times$. Between 1,500 and 13,500 positions it is at least $25\times$, because the curve reaches the single-simulation floor. The data therefore cannot determine whether the rate for Quoridor is above or below $15\times$. They do show that it is substantial: an order of magnitude more training removed at least an order of magnitude of search. Unlike the linear log--log relationship reported by Jones, this curve is irregular. The difference is plausibly due to the smaller network, single-round imitation instead of iterated self-play, and the use of random rollouts instead of a learned value function.
+How fast training replaces search in our data depends heavily on where we measure it. Between 1,500 and 4,500 positions, the only interval with both ends inside the grid, each tenfold increase in training cuts search by about $3.9\times$, with a 68\% interval of 2--9$\times$. Between 1,500 and 13,500 positions the rate jumps to at least $25\times$, because the curve runs into the floor of one simulation. Our data therefore cannot settle whether the Quoridor rate sits above or below the $15\times$ Jones found for Hex. Our data do show that the trade is large, since ten times more training removed at least ten times the search. Jones saw a clean straight line on log--log axes, and our curve is irregular. The likely culprits are our smaller network, our single round of imitation with no iterated self-play, and our random rollouts, which AlphaZero-style systems replace with a learned value function.
 
 \subsection{Cost of Training}
-Generating 13,500 labeled positions required 99 million engine calls. Training the 13,500-position network also took about $1.1\times10^{11}$ FLOPs, and playing with it costs about 37,000 FLOPs per move without search and about $1.8\times10^{6}$ per move when it guides MCTS at 64 simulations.Untrained MCTS of equal strength uses about 4,060 engine calls per move, compared with 32 for the trained network. The training cost is therefore recovered after approximately 24,700 moves, or roughly 1,400 games. Training is worthwhile only for agents that will play many games.
+Training is far from free. Generating the 13,500 labeled positions took 99 million engine calls, and training the network on them took another $1.1\times10^{11}$ FLOPs. Once trained, the network is cheap to run, costing about 37,000 FLOPs per move on its own and about $1.8\times10^{6}$ per move when it guides MCTS at 64 simulations. Untrained MCTS of the same strength burns through about 4,060 engine calls per move, against 32 for the trained network. The training cost is therefore paid back only after about 24,700 moves, or roughly 1,400 games, so training is worth it only for an agent that will play many games.
 
 \subsection{Limitations} \label{sec:limits}
-\textit{Problem scale.} The $5\times5$, three-wall variant is far simpler than standard Quoridor ($9\times9$, ten walls), and compute requirements grow rapidly with board size \cite{jones2021scaling}.
+\textit{Problem scale.} Our $5\times5$, three-wall version is far simpler than standard Quoridor, which uses a $9\times9$ board and ten walls per player, and compute needs grow quickly with board size \cite{jones2021scaling}.
 
-\textit{Training method.} The network imitates a fixed MCTS once and learns only its top move. Expert iteration and AlphaZero instead iterate and train on full visit distributions \cite{anthony2017thinking,silver2018general}.
+\textit{Training method.} Our network imitates a fixed MCTS once and learns only its top move. Expert iteration and AlphaZero repeat the loop many times and train on the full visit distribution \cite{anthony2017thinking,silver2018general}.
 
-\textit{Curve resolution and variance.} Only three training budgets yield interpolated crossing points, and the largest is censored at one simulation. Seed variance is large ($+28$ to $+156$ Elo at 13,500 positions), and three seeds may underestimate it.
+\textit{Curve resolution and variance.} Only three training budgets give an interpolated crossing point, and the largest budget is cut off at the one-simulation floor, so it only gives an upper bound. The spread between seeds is large, from $+28$ to $+156$ Elo at 13,500 positions, and three seeds may underestimate it.
 
-\textit{Evaluation.} Random rollouts give a high-variance value estimate. Rating all agents against a single anchor leaves the strongest agents near the top of the scale.
+\textit{Evaluation.} Random rollouts give only a noisy estimate of who is winning a position. Rating every agent against a single anchor also crowds the strongest agents together near the top of the scale, where Elo struggles to separate them.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Conclusions - Q \& R} \label{section:conclusion}
